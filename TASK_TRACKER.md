@@ -35,8 +35,10 @@ still full of `[PLACEHOLDER]` content, has no real photos, and has not been put 
 
 ## To do — technical (not started)
 
-- [ ] Initialise git, push to GitHub, set Pages source to GitHub Actions
+- [x] Initialise git and push to GitHub: <https://github.com/TahsinHani/sanebydesign> (branch `main`, 2026-12-01)
+- [ ] Set repo Settings → Pages → Source to GitHub Actions and run the deploy workflow
 - [ ] Verify workflow action versions resolve on first run
+- [ ] Confirm the site is live at <https://tahsinhani.github.io/sanebydesign/>
 - [ ] Decide what "See details", "View the full showcase" and category CTAs link to (all currently `#work`; the site stays one page for now)
 - [ ] Add animations/interactions gradually (none exist yet; designs not specified)
 - [ ] Design system update planned by the owner (fonts and colors stay as they are until then)
@@ -66,4 +68,7 @@ still full of `[PLACEHOLDER]` content, has no real photos, and has not been put 
 ### Still open
 
 - The external portfolio URL for `site.portfolioUrl`, along with the other `site.json` details.
-- The GitHub repo name, which decides the Pages URL (`username.github.io/<repo>/`).
+
+### Decided (2026-12-01)
+
+- **Repo:** `TahsinHani/sanebydesign`. The site will be at `https://tahsinhani.github.io/sanebydesign/` (a sub-path; the root `sanebydesign.github.io` address was considered and not chosen).

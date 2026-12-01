@@ -85,8 +85,9 @@ swaps placeholder text for a lazy-loaded `<img>`.
 `deploy.yml`: on push to `main` (or manual dispatch) → `npm ci` → `npm run build` → upload `_site` →
 deploy to GitHub Pages. Requires repo Settings → Pages → Source: GitHub Actions.
 
-**Current state:** the project folder is **not a git repository**, so the workflow has never run from
-here. The action versions pinned in the workflow (checkout@v7, setup-node@v7, configure-pages@v6,
+**Current state:** git repo created and pushed on 2026-12-01 to
+<https://github.com/TahsinHani/sanebydesign> (branch `main`). The expected site address is
+<https://tahsinhani.github.io/sanebydesign/>. GitHub Pages still has to be enabled in the repo settings. The action versions pinned in the workflow (checkout@v7, setup-node@v7, configure-pages@v6,
 upload-pages-artifact@v5, deploy-pages@v5) were not verified during the audit.
 
 ## Key decisions (evidenced in code/comments)
