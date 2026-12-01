@@ -1,0 +1,17 @@
+[
+  {
+    "caption": "1. the sketch",
+    "rotate": "n3",
+    "photo": { "label": "[SKETCH PHOTO]", "color": "paper", "class": "photo--sketch" }
+  },
+  {
+    "caption": "2. the mess",
+    "offset": true,
+    "photo": { "label": "[IN-PROGRESS PHOTO]", "color": "periwinkle" }
+  },
+  {
+    "caption": "3. the piece",
+    "rotate": "3",
+    "photo": { "label": "[FINISHED PHOTO]", "color": "sun" }
+  }
+]

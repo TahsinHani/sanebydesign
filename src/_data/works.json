@@ -1,0 +1,34 @@
+[
+  {
+    "kicker": "Painting · Original",
+    "title": "[PAINTING TITLE]",
+    "detail": "[MEDIUM · SIZE]",
+    "year": "[YEAR]",
+    "href": "#work",
+    "photo": { "label": "[PRODUCT PHOTO]", "color": "periwinkle" }
+  },
+  {
+    "kicker": "Scrapbook · Handbound",
+    "title": "[SCRAPBOOK TITLE]",
+    "detail": "[PAGES · SIZE]",
+    "year": "[YEAR]",
+    "href": "#work",
+    "photo": { "label": "[PRODUCT PHOTO]", "color": "butter" }
+  },
+  {
+    "kicker": "Painting · Original",
+    "title": "[PAINTING TITLE]",
+    "detail": "[MEDIUM · SIZE]",
+    "year": "[YEAR]",
+    "href": "#work",
+    "photo": { "label": "[PRODUCT PHOTO]", "color": "blush" }
+  },
+  {
+    "kicker": "[CATEGORY] · Small batch",
+    "title": "[PRODUCT NAME]",
+    "detail": "[DETAILS]",
+    "year": "[YEAR]",
+    "href": "#work",
+    "photo": { "label": "[PRODUCT PHOTO]", "color": "lilac" }
+  }
+]

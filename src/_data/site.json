@@ -1,0 +1,20 @@
+{
+  "title": "SanebyDesign",
+  "description": "Paintings, scrapbooks and other handmade things. Everything here started as a page in my portfolio.",
+
+  "brand": "SanebyDesign",
+  "name": "[YOUR NAME]",
+  "tagline": "makes things",
+  "email": "[YOUR EMAIL]",
+  "social": "[YOUR SOCIAL]",
+  "city": "[YOUR CITY]",
+  "portfolioUrl": "[YOUR PORTFOLIO URL]",
+  "instagramUrl": "[YOUR INSTAGRAM URL]",
+
+  "nav": [
+    { "label": "Collections", "href": "#collections" },
+    { "label": "Showcase", "href": "#work" },
+    { "label": "About me", "href": "#about" },
+    { "label": "Portfolio", "href": "#portfolio", "icon": true }
+  ]
+}

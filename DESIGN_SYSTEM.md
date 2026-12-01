@@ -1,0 +1,119 @@
+# Design System
+
+Source of truth: `src/assets/css/style.css` (`:root` tokens, sections 1–8). Values below are copied
+from that file. Style: playful "scrapbook / studio desk" — taped polaroids, slight tilts, handwritten
+kickers, thick ink borders and hard offset shadows on a soft paper background.
+
+> **Status (2026-12-01):** the owner confirmed that the current fonts and colors stay as they are. A design
+> system update is planned for later. Don't change tokens until then. Animations and interactions will
+> be added gradually.
+
+## Colors
+
+| Token | Value | Use |
+| --- | --- | --- |
+| `--color-accent` | `#CF3B22` (red-orange) | Primary buttons, eyebrows, brand tagline |
+| `--color-ink` | `#1E1B3A` | Text, borders, hard shadows, dark bands, ink button |
+| `--color-ink-soft` | `#55516E` | Secondary text, link hover, kickers |
+| `--color-paper` | `#F5F3F8` | Page background, testimonial bg |
+| `--color-white` | `#FFFFFF` | White bands, polaroid frames, button text |
+| `--color-on-dark-soft` | `#C9C5E6` | Lead text on dark band |
+| `--color-sun` | `#F6BD3F` | Hero tag, CTA card, sun button, ribbon star, sun eyebrow |
+| `--color-butter` | `#F9D98A` | Swatch |
+| `--color-periwinkle` | `#C9D2F7` | Swatch |
+| `--color-blush` | `#F4C2B8` | Swatch |
+| `--color-lilac` | `#D9D4EC` | Swatch |
+| `--tape-sun` | `rgba(246,189,63,.85)` | Default masking tape |
+| `--tape-red` | `rgba(207,59,34,.75)` | Red tape variant |
+
+Accent alternates documented in CSS: `#2F4BD8` blue, `#0F7B6C` teal, `#B4307A` magenta.
+Swatch utilities: `.bg-paper | sun | butter | periwinkle | blush | lilac` (used by cards & photo slots via `color` in data).
+
+No dark-mode / `prefers-color-scheme` handling exists.
+
+## Typography
+
+| Token | Font | Role |
+| --- | --- | --- |
+| `--font-display` | Bricolage Grotesque (variable 200–800) | h1–h3, brand, card titles, ribbon, testimonial |
+| `--font-body` | Urbanist (variable 100–900) | Body text, buttons |
+| `--font-hand` | Satisfy (400 only) | Eyebrows, captions, hero tag, signature, taglines |
+
+`--font-hand-weight: 400` — Satisfy must never be bolded. All `font-display: swap`.
+
+| Class | Size | Weight / leading / tracking |
+| --- | --- | --- |
+| body | 1.0625rem | 400 / 1.6 |
+| `.heading-1` | `clamp(2.6rem, 6vw, 5.25rem)` | 800 / 1.02 / -0.03em, balanced |
+| `.heading-2` | `clamp(2rem, 4vw, 3.75rem)` | 800 / 1.05 / -0.025em |
+| `.heading-cta` | `clamp(2.2rem, 5vw, 4.5rem)`, max 46rem | 800 / 1.02 / -0.03em, balanced |
+| `.eyebrow` | 1.75rem (`--plain`: 1.9rem, inherits color) | hand font, accent (`--sun`: sun) |
+| `.lead` | 1.15rem (`--lg` 1.2rem), max 34rem | ink-soft; `--on-dark` max 32rem |
+| `.product-card__kicker` / `.ribbon` | 0.85rem / 1.05rem | uppercase, 0.08em tracking |
+
+## Spacing & layout tokens
+
+| Token | Value |
+| --- | --- |
+| `--page-width` | 1920px (outer `.page` frame; bands stop here) |
+| `--content-width` | 1440px (`.container` = this + 2 × gutter) |
+| `--gutter` | `clamp(16px, 4vw, 48px)` |
+| `--section-space` | `clamp(64px, 6vw + 24px, 128px)` |
+| `--section-space-lg` | `clamp(72px, 6vw + 32px, 144px)` |
+| `--stack-gap` | `clamp(32px, 3vw + 12px, 64px)` |
+
+Other component gaps are mostly fixed px (4–28px) or local `clamp()`s.
+
+## Borders, radii, shadows
+
+- `--border: 2px solid ink`; feature columns use a 4px ink top rule; sketch photo uses 2px dashed ink-soft.
+- `--radius-pill: 999px` (buttons). Cards: 20px (collection, testimonial), 16px (product photo), 28px (CTA card). Polaroids are square-cornered.
+- Soft photo shadows: `--shadow-photo`, `--shadow-photo-lg`.
+- Hard offset "sticker" shadows: 5px (`.btn--shadow`), 6px (collection card), 8px (CTA card) solid ink.
+
+## Layout primitives
+
+- `.container` — centered, max content width + gutters.
+- `.section` / `.section--lg` — vertical padding.
+- `.section-stack` — column flex with `--stack-gap`.
+- `.split` — 2-col `auto-fit` grid, collapses to 1 below `--split-min` (420px; About uses 380px).
+- `.auto-grid` — card grid, `--grid-min` per use: collections 300px, work 250px, contact 280px.
+- `.band--white` (white with top/bottom ink border), `.band--dark` (ink background).
+
+## Components (`src/_includes/macros/ui.njk`)
+
+| Macro | Notes |
+| --- | --- |
+| `arrowIcon(size=14)` | Inline SVG ↗, `aria-hidden` |
+| `photoSlot(photo)` | `{label, color, class?, src?, alt?}`; placeholder text or lazy `<img>` (object-fit cover). Default height 300px; `.photo--lg` |
+| `polaroid(caption, photo, rotate, tape, large, class)` | White frame + tape + handwritten caption; `.polaroid--lg` |
+| `sectionHead(eyebrow, title, wide)` | Eyebrow + `.heading-2`, max 40rem (`wide` 44rem) |
+| `collectionCard(item)` | Numbered colored card link, min-height clamp, hard shadow |
+| `productCard(item)` | Photo (9/10 aspect, 16px radius), kicker/title/detail, year + outline "See details" |
+| `processStep(step)` | Photo + hand caption; `offset` pushes it down; optional rotate |
+| `feature(title)` | Column with top rule; body via `{% call %}` |
+
+Buttons: `.btn` (pill, 16×30 padding, 700) + `--sm`, `--lg`, `--accent`, `--ink`, `--sun`, `--outline`, `--shadow`.
+`.text-link`: bold underlined link, 12px block padding for tap target.
+Tape: `.tape` + `--center`, `--wide`, `--left`, `--right`, `--red`.
+
+## Rotation ("hand-placed tilt")
+
+Utilities: `.rotate-n5, n4, n3, n2, n1, 3, 4, 6` (n = negative degrees). Only these exist —
+a macro call with another value produces a class with no style.
+
+## Interactions & animation
+
+- **No animations, transitions or keyframes** anywhere. Tilts are static transforms.
+- Hover: plain links change to `--color-ink-soft`; buttons, brand and collection cards explicitly keep the same colors on hover (no hover effect).
+- No custom `:focus` / `:focus-visible` styles (browser defaults apply).
+- No JavaScript-driven behavior; navigation is in-page anchor links.
+
+## Responsive rules
+
+- Mostly intrinsic: `clamp()` for type/spacing/photo heights and `auto-fit` grids that drop columns.
+- **Only one media query:** `max-width: 640px` — ribbon stacks vertically and hides ✳ separators.
+- Header and nav use `flex-wrap` (no hamburger menu).
+- Hero gallery is always 2 columns; process strip is always 3 columns (photo heights shrink via clamp).
+- `body { overflow-x: hidden }` guards against tilt overflow.
+- Wide screens: content capped at 1440px, bands at 1920px.

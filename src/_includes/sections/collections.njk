@@ -1,0 +1,10 @@
+{% import "macros/ui.njk" as ui %}
+<section id="collections" class="container section section-stack">
+  {{ ui.sectionHead("what I make", "Three corners of one messy, happy desk.", wide = true) }}
+
+  <div class="auto-grid collections__grid">
+    {% for item in categories %}
+    {{ ui.collectionCard(item) }}
+    {% endfor %}
+  </div>
+</section>

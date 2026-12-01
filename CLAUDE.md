@@ -1,0 +1,34 @@
+# CLAUDE.md
+
+Single-page static landing site for a handmade art studio (brand in code: **SanebyDesign**).
+Built with Eleventy 3 + Nunjucks; output is one plain `index.html` + CSS + fonts. **No client-side JavaScript.**
+
+Detailed docs — read the relevant one before working:
+
+- [PROJECT_CONTEXT.md](PROJECT_CONTEXT.md) — stack, structure, data flow, decisions
+- [DESIGN_SYSTEM.md](DESIGN_SYSTEM.md) — tokens, type, color, spacing, components, responsive rules
+- [TASK_TRACKER.md](TASK_TRACKER.md) — current status, open tasks, known issues
+- [README.md](README.md) — user-facing setup / customisation guide
+
+## Commands
+
+```bash
+npm install      # once (Node 18+; local env uses Node 24)
+npm start        # dev server at http://localhost:8090 (8080 is taken by another local site)
+npm run build    # writes _site/
+```
+
+## Rules
+
+- Brand is **SanebyDesign**. Scope is one page for now. Hosting is GitHub Pages.
+- Fonts and colors are frozen until the owner's planned design system update.
+- **Preserve existing work.** Don't redesign, remove features, or restructure without being asked.
+- Content lives in `src/_data/*.json`; markup in `src/_includes/`; all styles in `src/assets/css/style.css`.
+- Reuse the macros in `src/_includes/macros/ui.njk` rather than writing new markup for cards/photos/polaroids.
+- Use CSS custom properties from `:root`; don't hard-code new colors/fonts/spacing.
+- **All asset paths and links must be relative** (`assets/x.jpg`, never `/assets/x.jpg`) — the site deploys under a GitHub Pages sub-path.
+- Satisfy (handwritten font) has one weight — always use `var(--font-hand-weight)`, never bold it.
+- Keep font licence files next to the fonts.
+- Never edit `_site/` or `node_modules/` (generated). `_archive/` is the original design export — reference only.
+- `[SQUARE BRACKET]` text is intentional placeholder content awaiting the owner's real details — don't invent replacements.
+- Update `TASK_TRACKER.md` when finishing or discovering work.

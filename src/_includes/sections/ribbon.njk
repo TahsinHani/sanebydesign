@@ -1,0 +1,6 @@
+<div class="ribbon" aria-hidden="true">
+  {% for item in ribbon %}
+  {% if not loop.first %}<span class="ribbon__star">✳</span>{% endif %}
+  <span>{{ item }}</span>
+  {% endfor %}
+</div>

@@ -1,0 +1,37 @@
+{% import "macros/ui.njk" as ui %}
+<section id="top" class="hero container split">
+  <div class="hero__intro">
+    <span class="hero__tag rotate-n2">handmade, one at a time</span>
+    <h1 class="heading-1">Paintings, scrapbooks and other things I couldn't stop making.</h1>
+    <p class="lead lead--lg">Everything here started as a page in my portfolio. This is where the finished pieces get their moment.</p>
+    <div class="hero__actions">
+      <a class="btn btn--accent btn--shadow" href="#work">Explore the work</a>
+      <a class="text-link" href="#portfolio">See the full portfolio</a>
+    </div>
+  </div>
+
+  <div class="hero__gallery">
+    {{ ui.polaroid(
+      caption = "[painting title], [year]",
+      photo = { label: "[YOUR BEST PAINTING — PHOTO]", color: "periwinkle", class: "photo--lg" },
+      rotate = "n3",
+      tape = { class: "tape--center", rotate: "n4" },
+      large = true,
+      class = "hero__feature"
+    ) }}
+
+    {{ ui.polaroid(
+      caption = "scrapbook no. [__]",
+      photo = { label: "[SCRAPBOOK SPREAD — PHOTO]", color: "butter" },
+      rotate = "4",
+      tape = { class: "tape--right tape--red", rotate: "6" }
+    ) }}
+
+    {{ ui.polaroid(
+      caption = "fresh off the desk",
+      photo = { label: "[ANOTHER CREATION — PHOTO]", color: "blush" },
+      rotate = "n2",
+      tape = { class: "tape--left", rotate: "n5" }
+    ) }}
+  </div>
+</section>

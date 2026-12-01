@@ -1,0 +1,26 @@
+[
+  {
+    "number": "01",
+    "title": "Paintings",
+    "text": "Original pieces in [YOUR MEDIUM — e.g. acrylic, watercolour]. Each one exists exactly once.",
+    "cta": "Browse paintings",
+    "href": "#work",
+    "color": "periwinkle"
+  },
+  {
+    "number": "02",
+    "title": "Scrapbooks",
+    "text": "Cut, layered and bound by hand. Ready-made books, or one built around your own memories.",
+    "cta": "Browse scrapbooks",
+    "href": "#work",
+    "color": "sun"
+  },
+  {
+    "number": "03",
+    "title": "Everything else",
+    "text": "[YOUR OTHER CREATIONS — e.g. cards, journals, bookmarks, wall hangings].",
+    "cta": "Browse the rest",
+    "href": "#work",
+    "color": "blush"
+  }
+]

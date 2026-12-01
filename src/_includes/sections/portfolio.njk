@@ -1,0 +1,17 @@
+{% import "macros/ui.njk" as ui %}
+<section id="portfolio" class="band--dark">
+  <div class="container section--lg split">
+    <div class="portfolio__intro">
+      <span class="eyebrow eyebrow--sun">the story behind each piece</span>
+      <h2 class="heading-2">Every piece here has a page in my portfolio.</h2>
+      <p class="lead lead--on-dark">The first sketch, the mess in the middle, the finished piece. If you want to know how something was made, the whole process is there.</p>
+      <a class="btn btn--sun" href="{{ site.portfolioUrl }}">Visit my portfolio {{ ui.arrowIcon(18) }}</a>
+    </div>
+
+    <div class="process">
+      {% for step in process %}
+      {{ ui.processStep(step) }}
+      {% endfor %}
+    </div>
+  </div>
+</section>

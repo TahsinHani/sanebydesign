@@ -1,0 +1,96 @@
+{#
+  Reusable UI components.
+  Import into a template with:  {% import "macros/ui.njk" as ui %}
+#}
+
+
+{# Diagonal "external" arrow --------------------------------------------- #}
+{% macro arrowIcon(size = 14) -%}
+<svg class="icon" aria-hidden="true" width="{{ size }}" height="{{ size }}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7"/><path d="M8 7h9v9"/></svg>
+{%- endmacro %}
+
+
+{# Photo slot -------------------------------------------------------------
+   photo: { label, color, class?, src?, alt? }
+   Shows `label` as placeholder text until `src` is set. #}
+{% macro photoSlot(photo) -%}
+<div class="photo bg-{{ photo.color }}{% if photo.class %} {{ photo.class }}{% endif %}">
+  {%- if photo.src -%}
+    <img src="{{ photo.src }}" alt="{{ photo.alt }}" loading="lazy">
+  {%- else -%}
+    {{ photo.label }}
+  {%- endif -%}
+</div>
+{%- endmacro %}
+
+
+{# Polaroid frame with masking tape ----------------------------------------
+   caption, photo  (see photoSlot)
+   rotate:  rotation utility suffix, e.g. "n3" → .rotate-n3
+   tape:    { class, rotate }  e.g. { class: "tape--left", rotate: "n5" }
+   large:   use the bigger frame
+   class:   extra classes for the <figure> #}
+{% macro polaroid(caption, photo, rotate, tape, large = false, class = "") -%}
+<figure class="polaroid{% if large %} polaroid--lg{% endif %}{% if class %} {{ class }}{% endif %} rotate-{{ rotate }}">
+  <span class="tape {{ tape.class }} rotate-{{ tape.rotate }}" aria-hidden="true"></span>
+  {{ photoSlot(photo) }}
+  <figcaption class="polaroid__caption">{{ caption }}</figcaption>
+</figure>
+{%- endmacro %}
+
+
+{# Eyebrow + heading block ------------------------------------------------ #}
+{% macro sectionHead(eyebrow, title, wide = false) -%}
+<div class="section-head{% if wide %} section-head--wide{% endif %}">
+  <span class="eyebrow">{{ eyebrow }}</span>
+  <h2 class="heading-2">{{ title }}</h2>
+</div>
+{%- endmacro %}
+
+
+{# Collection card (see _data/categories.json) ---------------------------- #}
+{% macro collectionCard(item) -%}
+<a class="collection-card bg-{{ item.color }}" href="{{ item.href }}">
+  <span class="collection-card__number">{{ item.number }}</span>
+  <span class="collection-card__body">
+    <span class="collection-card__title">{{ item.title }}</span>
+    <span>{{ item.text }}</span>
+    <span class="collection-card__cta">{{ item.cta }}</span>
+  </span>
+</a>
+{%- endmacro %}
+
+
+{# Product card (see _data/works.json) ------------------------------------ #}
+{% macro productCard(item) -%}
+<article class="product-card">
+  {{ photoSlot(item.photo) }}
+  <div class="product-card__meta">
+    <span class="product-card__kicker">{{ item.kicker }}</span>
+    <h3 class="product-card__title">{{ item.title }}</h3>
+    <span class="product-card__detail">{{ item.detail }}</span>
+  </div>
+  <div class="product-card__footer">
+    <span class="product-card__year">{{ item.year }}</span>
+    <a class="btn btn--outline" href="{{ item.href }}">See details</a>
+  </div>
+</article>
+{%- endmacro %}
+
+
+{# Process step (see _data/process.json) ---------------------------------- #}
+{% macro processStep(step) -%}
+<div class="process__step{% if step.offset %} process__step--offset{% endif %}{% if step.rotate %} rotate-{{ step.rotate }}{% endif %}">
+  {{ photoSlot(step.photo) }}
+  <span class="process__caption">{{ step.caption }}</span>
+</div>
+{%- endmacro %}
+
+
+{# Feature column — body text goes between {% call %} and {% endcall %} -- #}
+{% macro feature(title) -%}
+<div class="feature">
+  <h3 class="feature__title">{{ title }}</h3>
+  <p class="feature__text">{{ caller() | trim }}</p>
+</div>
+{%- endmacro %}

@@ -1,0 +1,15 @@
+{% import "macros/ui.njk" as ui %}
+<section id="work" class="band--white">
+  <div class="container section section-stack">
+    <div class="work__head">
+      {{ ui.sectionHead("latest work", "Fresh from the studio.") }}
+      <a class="text-link" href="#work">View the full showcase</a>
+    </div>
+
+    <div class="auto-grid work__grid">
+      {% for item in works %}
+      {{ ui.productCard(item) }}
+      {% endfor %}
+    </div>
+  </div>
+</section>

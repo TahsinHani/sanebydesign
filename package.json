@@ -1,0 +1,14 @@
+{
+  "name": "sanebydesign",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Landing page for a handmade art studio.",
+  "scripts": {
+    "start": "eleventy --serve",
+    "build": "eleventy"
+  },
+  "devDependencies": {
+    "@11ty/eleventy": "^3.1.8"
+  }
+}
