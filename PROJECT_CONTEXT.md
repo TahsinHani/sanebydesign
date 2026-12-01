@@ -113,3 +113,6 @@ upload-pages-artifact@v5, deploy-pages@v5) were not verified during the audit.
 - `npx eleventy` build to a scratch folder succeeded (1 page, 6 files copied, Eleventy 3.1.8).
 - Freshly built `index.html` is identical to the existing `_site/index.html` — output is in sync with source.
 - No `TODO`/`FIXME` comments in source.
+- Re-verified 2026-12-01: git working tree clean on `main`, in sync with `origin/main` (2 commits).
+  Token values, rotation utilities, grid minimums, radii and shadows in DESIGN_SYSTEM.md were checked
+  against `style.css` and match. GitHub Pages status was not checked (no `gh` CLI on this machine).

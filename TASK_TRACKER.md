@@ -1,12 +1,24 @@
 # Task Tracker
 
-_Status as of audit on 2026-12-01._
+_Status as of audit on 2026-12-01 (re-verified the same day: working tree clean, `main` in sync with
+`origin/main`, fresh build identical to `_site/`)._
 
 ## Current status
 
 **Layout and styling complete; content and deployment not done.** All 8 sections, header and footer
-are built, styled and responsive, and the site builds cleanly (`_site/` matches source). The page is
-still full of `[PLACEHOLDER]` content, has no real photos, and has not been put under git or deployed.
+are built, styled and responsive, and the site builds cleanly (`_site/` matches source). The code is
+committed and pushed to GitHub, but the page is still full of `[PLACEHOLDER]` content, has no real
+photos, and has not been deployed (Pages status could not be checked from this machine — `gh` CLI is
+not installed).
+
+## Next step
+
+1. **Owner:** in the GitHub repo, set Settings → Pages → Source to "GitHub Actions", then run the
+   "Deploy to GitHub Pages" workflow (or push to `main`) and confirm
+   <https://tahsinhani.github.io/sanebydesign/> loads with fonts and CSS (this checks that the
+   relative paths work under the sub-path).
+2. **Then:** fill `src/_data/site.json` with real details. That removes the broken placeholder links
+   (portfolio, Instagram, `mailto:`) listed under Known issues.
 
 ## Done
 
@@ -33,7 +45,7 @@ still full of `[PLACEHOLDER]` content, has no real photos, and has not been put 
 - [ ] Contact: real testimonial quote + attribution, or remove it (`contact.njk`)
 - [ ] Create `src/assets/images/` and add photos with alt text
 
-## To do — technical (not started)
+## To do — technical
 
 - [x] Initialise git and push to GitHub: <https://github.com/TahsinHani/sanebydesign> (branch `main`, 2026-12-01)
 - [ ] Set repo Settings → Pages → Source to GitHub Actions and run the deploy workflow
