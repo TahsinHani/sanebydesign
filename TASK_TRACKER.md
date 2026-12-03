@@ -60,7 +60,15 @@ not installed).
 - Footer and portfolio button `href`s render placeholder text (e.g. `href="[YOUR PORTFOLIO URL]"`) → broken links until `site.json` is filled.
 - "Get in touch" text and footer show `[YOUR EMAIL]` / `[YOUR SOCIAL]`; `mailto:` links are invalid until filled.
 - No favicon, Open Graph / social preview tags, or canonical URL in `base.njk`.
-- No custom focus styles and no skip-to-content link.
+- **Accessibility (audit 2026-12-01, not fixed):**
+  - WCAG fail: `a:hover` turns the CTA-card text link ink-soft on sun = 4.40:1 (`style.css:120`, `cta.njk:6`).
+  - Real photos without `alt` render `alt=""` (`ui.njk:19`) — needs a fallback or warning before photos are added.
+  - No custom `:focus-visible` styles and no skip-to-content link.
+  - "See details" ×4 has no distinguishing text; ↗ external icon on the internal "Portfolio" nav link.
+  - Navs, card grids and process steps aren't lists; collection cards are whole-card links with no heading.
+  - Hero gallery (2 cols) and process (3 cols) don't collapse at 320px; `.photo` fixed 300px height; `body { overflow-x: hidden }`.
+  - Satisfy used for meaningful text (process captions); small text at 0.85rem (kicker, process labels).
+  - Contact email/social are plain text, not links.
 - Ribbon is `aria-hidden`, so its text is hidden from screen readers (appears intentional — decorative).
 - Stale `caveat-latin.woff2` and `dm-sans-latin.woff2` in `_site/assets/fonts/` from older builds (harmless; `_site` is gitignored and CI builds fresh).
 - Only defined rotation utilities work (`n5,n4,n3,n2,n1,3,4,6`); other values silently do nothing.

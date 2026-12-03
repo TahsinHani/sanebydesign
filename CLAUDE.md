@@ -31,4 +31,24 @@ npm run build    # writes _site/
 - Keep font licence files next to the fonts.
 - Never edit `_site/` or `node_modules/` (generated). `_archive/` is the original design export — reference only.
 - `[SQUARE BRACKET]` text is intentional placeholder content awaiting the owner's real details — don't invent replacements.
-- Update `TASK_TRACKER.md` when finishing or discovering work.
+- Inspect the existing code before editing; make the smallest change that solves the task. Don't touch unrelated sections.
+- Keep responsive behavior, accessibility and semantic HTML intact.
+- No new dependencies without the owner's approval. Ask before destructive changes or major redesigns.
+- Read only the docs/files relevant to the task; don't print whole files.
+
+## After each task
+
+1. Summarize modified files and key changes.
+2. Report verification (at minimum `npm run build` succeeds).
+3. Decide whether docs need updating (below); if nothing meaningful changed, leave them untouched.
+4. Name the next logical task.
+
+## When to update docs
+
+Only for meaningful changes — never for trivial CSS tweaks or just to note that docs were updated.
+Edit only the relevant section; don't rewrite files or duplicate information across them.
+
+- `CLAUDE.md`: permanent rules or conventions change.
+- `PROJECT_CONTEXT.md`: major features/sections, architecture, dependencies, important technical decisions.
+- `DESIGN_SYSTEM.md`: tokens, type/color, reusable components, global responsive or interaction patterns.
+- `TASK_TRACKER.md`: meaningful task completed, started or postponed; bugs found or fixed; priorities change.
