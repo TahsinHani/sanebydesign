@@ -2,16 +2,19 @@
   {
     "caption": "1. the sketch",
     "rotate": "n3",
-    "photo": { "label": "[SKETCH PHOTO]", "color": "paper", "class": "photo--sketch" }
+    "photo": { "label": "[SKETCH PHOTO]", "color": "paper", "class": "photo--sketch",
+               "src": "assets/images/starry-forest.jpg", "alt": "A hand holding a sketchbook painting of pine trees under a blue and purple night sky full of stars, with the words Kiss me under the light of thousand stars" }
   },
   {
     "caption": "2. the mess",
     "offset": true,
-    "photo": { "label": "[IN-PROGRESS PHOTO]", "color": "periwinkle" }
+    "photo": { "label": "[IN-PROGRESS PHOTO]", "color": "periwinkle",
+               "src": "assets/images/butterfly-jar.jpg", "alt": "A hand holding a sketchbook painting of blue butterflies flying out of a glass jar into a starry night sky above a field of flowers" }
   },
   {
     "caption": "3. the piece",
     "rotate": "3",
-    "photo": { "label": "[FINISHED PHOTO]", "color": "sun" }
+    "photo": { "label": "[FINISHED PHOTO]", "color": "sun",
+               "src": "assets/images/misty-pines.jpg", "alt": "A hand holding a sketchbook painting of layered pine trees fading from black to blue to green mist" }
   }
 ]

@@ -36,13 +36,13 @@ not installed).
 
 ## To do — content (needs owner input)
 
-- [ ] Fill `site.json`: name, email, social, city, portfolio URL, Instagram URL
+- [ ] Fill `site.json`: email, social, city, portfolio URL, Instagram URL
 - [ ] `categories.json`: painting medium; "Everything else" description
-- [ ] `works.json`: 4 real pieces (title, detail, year, photo, link)
-- [ ] `process.json`: sketch / in-progress / finished photos
+- [ ] `works.json`: 4 real pieces (photos and alt text added; title and category labels still needed)
+- [x] `process.json`: three photos added (finished pieces; captions still say sketch / mess / piece)
 - [x] Hero: 3 photos + captions (`hero.njk`)
-- [ ] About: photo, story paragraph, signature (`about.njk`)
-- [ ] Contact: real testimonial quote + attribution, or remove it (`contact.njk`)
+- [ ] About: story paragraph still needed; photo and signature done (`about.njk`)
+- [x] Contact: quote card shows a Haneen Kashaf quote (`contact.njk`)
 - [ ] Add remaining photos to `src/assets/images/` with alt text
 
 ## To do — technical
@@ -51,7 +51,7 @@ not installed).
 - [ ] Set repo Settings → Pages → Source to GitHub Actions and run the deploy workflow
 - [ ] Verify workflow action versions resolve on first run
 - [ ] Confirm the site is live at <https://tahsinhani.github.io/sanebydesign/>
-- [ ] Decide what "See details", "View the full showcase" and category CTAs link to (all currently `#work`; the site stays one page for now)
+- [ ] Decide what "View the full showcase" and category CTAs link to (all currently `#work`; the site stays one page for now)
 - [ ] Add animations/interactions gradually (none exist yet; designs not specified)
 - [ ] Design system update planned by the owner (fonts and colors stay as they are until then)
 
@@ -64,7 +64,7 @@ not installed).
   - WCAG fail: `a:hover` turns the CTA-card text link ink-soft on sun = 4.40:1 (`style.css:120`, `cta.njk:6`).
   - Real photos without `alt` render `alt=""` (`ui.njk:19`) — needs a fallback or warning before photos are added.
   - No custom `:focus-visible` styles and no skip-to-content link.
-  - "See details" ×4 has no distinguishing text; ↗ external icon on the internal "Portfolio" nav link.
+  - ↗ external icon on the internal "Portfolio" nav link.
   - Navs, card grids and process steps aren't lists; collection cards are whole-card links with no heading.
   - Hero gallery (2 cols) and process (3 cols) don't collapse at 320px; `.photo` fixed 300px height; `body { overflow-x: hidden }`.
   - Satisfy used for meaningful text (process captions); small text at 0.85rem (kicker, process labels).

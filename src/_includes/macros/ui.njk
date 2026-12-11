@@ -64,15 +64,13 @@
 {# Product card (see _data/works.json) ------------------------------------ #}
 {% macro productCard(item) -%}
 <article class="product-card">
+  {%- if item.tape %}
+  <span class="tape {{ item.tape.class }} rotate-{{ item.tape.rotate }}" aria-hidden="true"></span>
+  {%- endif %}
   {{ photoSlot(item.photo) }}
   <div class="product-card__meta">
     <span class="product-card__kicker">{{ item.kicker }}</span>
     <h3 class="product-card__title">{{ item.title }}</h3>
-    <span class="product-card__detail">{{ item.detail }}</span>
-  </div>
-  <div class="product-card__footer">
-    <span class="product-card__year">{{ item.year }}</span>
-    <a class="btn btn--outline" href="{{ item.href }}">See details</a>
   </div>
 </article>
 {%- endmacro %}

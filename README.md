@@ -70,7 +70,7 @@ Not using GitHub? Run `npm run build` and upload the contents of `_site/` to any
 | `polaroid(caption, photo, rotate, tape, large, class)` | Taped, tilted photo with handwritten caption |
 | `sectionHead(eyebrow, title, wide)` | Handwritten kicker + section heading |
 | `collectionCard(item)` | Numbered category card |
-| `productCard(item)` | Photo, details, year and "See details" button |
+| `productCard(item)` | Photo, category label and title |
 | `processStep(step)` | Photo + caption in the process strip |
 | `feature(title)` | Column with a heading; body goes inside `{% call %}…{% endcall %}` |
 | `arrowIcon(size)` | The ↗ link icon |

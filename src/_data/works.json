@@ -2,33 +2,29 @@
   {
     "kicker": "Painting · Original",
     "title": "[PAINTING TITLE]",
-    "detail": "[MEDIUM · SIZE]",
-    "year": "[YEAR]",
-    "href": "#work",
-    "photo": { "label": "[PRODUCT PHOTO]", "color": "periwinkle" }
+    "tape": { "class": "tape--center tape--paper", "rotate": "n5" },
+    "photo": { "label": "[PRODUCT PHOTO]", "color": "periwinkle",
+               "src": "assets/images/forest-river.jpg", "alt": "A hand holding a canvas painting of a river winding through dark pine trees below a grey mountain" }
   },
   {
     "kicker": "Scrapbook · Handbound",
     "title": "[SCRAPBOOK TITLE]",
-    "detail": "[PAGES · SIZE]",
-    "year": "[YEAR]",
-    "href": "#work",
-    "photo": { "label": "[PRODUCT PHOTO]", "color": "butter" }
+    "tape": { "class": "tape--center tape--paper", "rotate": "6" },
+    "photo": { "label": "[PRODUCT PHOTO]", "color": "butter",
+               "src": "assets/images/moonlit-pier.jpg", "alt": "A hand holding a canvas painting of a wooden pier on a lake under a full moon and a starry sky" }
   },
   {
     "kicker": "Painting · Original",
     "title": "[PAINTING TITLE]",
-    "detail": "[MEDIUM · SIZE]",
-    "year": "[YEAR]",
-    "href": "#work",
-    "photo": { "label": "[PRODUCT PHOTO]", "color": "blush" }
+    "tape": { "class": "tape--center tape--paper", "rotate": "n4" },
+    "photo": { "label": "[PRODUCT PHOTO]", "color": "blush",
+               "src": "assets/images/mountain-sunset.jpg", "alt": "A hand holding a canvas painting of a sunset behind black hills reflected in orange water" }
   },
   {
     "kicker": "[CATEGORY] · Small batch",
     "title": "[PRODUCT NAME]",
-    "detail": "[DETAILS]",
-    "year": "[YEAR]",
-    "href": "#work",
-    "photo": { "label": "[PRODUCT PHOTO]", "color": "lilac" }
+    "tape": { "class": "tape--center tape--paper", "rotate": "4" },
+    "photo": { "label": "[PRODUCT PHOTO]", "color": "lilac",
+               "src": "assets/images/snowy-cottage.jpg", "alt": "A hand holding a canvas painting of a lit cottage under a snow-covered roof on a snowy night" }
   }
 ]

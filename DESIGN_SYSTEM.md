@@ -25,6 +25,7 @@ kickers, thick ink borders and hard offset shadows on a soft paper background.
 | `--color-lilac` | `#D9D4EC` | Swatch |
 | `--tape-sun` | `rgba(246,189,63,.85)` | Default masking tape |
 | `--tape-red` | `rgba(207,59,34,.75)` | Red tape variant |
+| `--tape-paper` | `--color-paper` (`#F5F3F8`) | Tape on the work cards |
 
 Accent alternates documented in CSS: `#2F4BD8` blue, `#0F7B6C` teal, `#B4307A` magenta.
 Swatch utilities: `.bg-paper | sun | butter | periwinkle | blush | lilac` (used by cards & photo slots via `color` in data).
@@ -66,9 +67,9 @@ Other component gaps are mostly fixed px (4–28px) or local `clamp()`s.
 
 ## Borders, radii, shadows
 
-- `--border: 2px solid ink`; feature columns use a 4px ink top rule; sketch photo uses 2px dashed ink-soft.
-- `--radius-pill: 999px` (buttons). Cards: 20px (collection, testimonial), 16px (product photo), 28px (CTA card). Polaroids are square-cornered.
-- Soft photo shadows: `--shadow-photo`, `--shadow-photo-lg`.
+- `--border: 2px solid ink`; feature columns use a 4px ink top rule.
+- `--radius-pill: 999px` (buttons). Cards: 20px (collection, testimonial), 28px (CTA card). Polaroids and product photos are square-cornered.
+- Soft photo shadows: `--shadow-photo`, `--shadow-photo-lg`; `--shadow-card` (product photo frames).
 - Hard offset "sticker" shadows: 5px (`.btn--shadow`), 6px (collection card), 8px (CTA card) solid ink.
 
 ## Layout primitives
@@ -89,7 +90,7 @@ Other component gaps are mostly fixed px (4–28px) or local `clamp()`s.
 | `polaroid(caption, photo, rotate, tape, large, class)` | White frame + tape + handwritten caption; `.polaroid--lg` |
 | `sectionHead(eyebrow, title, wide)` | Eyebrow + `.heading-2`, max 40rem (`wide` 44rem) |
 | `collectionCard(item)` | Numbered colored card link, min-height clamp, hard shadow |
-| `productCard(item)` | Photo (9/10 aspect, 16px radius), kicker/title/detail, year + outline "See details" |
+| `productCard(item)` | Photo (5/7 aspect, shown whole with `object-fit: contain`, white square-cornered frame, `--shadow-card`), optional masking tape (`tape: {class, rotate}`), kicker/title |
 | `processStep(step)` | Photo + hand caption; `offset` pushes it down; optional rotate |
 | `feature(title)` | Column with top rule; body via `{% call %}` |
 
