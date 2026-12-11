@@ -40,10 +40,10 @@ not installed).
 - [ ] `categories.json`: painting medium; "Everything else" description
 - [ ] `works.json`: 4 real pieces (title, detail, year, photo, link)
 - [ ] `process.json`: sketch / in-progress / finished photos
-- [ ] Hero: 3 photos + captions (`hero.njk`)
+- [x] Hero: 3 photos + captions (`hero.njk`)
 - [ ] About: photo, story paragraph, signature (`about.njk`)
 - [ ] Contact: real testimonial quote + attribution, or remove it (`contact.njk`)
-- [ ] Create `src/assets/images/` and add photos with alt text
+- [ ] Add remaining photos to `src/assets/images/` with alt text
 
 ## To do — technical
 

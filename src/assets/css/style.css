@@ -543,6 +543,18 @@ h3 {
   height: clamp(120px, 10vw + 50px, 210px);
 }
 
+/* Tall artwork: a square frame keeps the whole painting in view */
+.hero__gallery .polaroid:not(.hero__feature) .photo--square {
+  height: auto;
+  aspect-ratio: 1;
+}
+
+/* Wide scrapbook spreads keep their own shape so the side panels aren't cropped */
+.hero__gallery .polaroid:not(.hero__feature) .photo--spread {
+  height: auto;
+  aspect-ratio: 16 / 9;
+}
+
 /* Ribbon (decorative strip) ---------------------------------------------- */
 
 .ribbon {
