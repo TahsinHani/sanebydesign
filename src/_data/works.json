@@ -1,30 +1,30 @@
 [
   {
     "kicker": "Painting · Original",
-    "title": "[PAINTING TITLE]",
+    "title": "Forest River",
+    "text": "A river winds through dark pine trees below a grey mountain.",
     "tape": { "class": "tape--center tape--paper", "rotate": "n5" },
-    "photo": { "label": "[PRODUCT PHOTO]", "color": "periwinkle",
-               "src": "assets/images/forest-river.jpg", "alt": "A hand holding a canvas painting of a river winding through dark pine trees below a grey mountain" }
-  },
-  {
-    "kicker": "Scrapbook · Handbound",
-    "title": "[SCRAPBOOK TITLE]",
-    "tape": { "class": "tape--center tape--paper", "rotate": "6" },
-    "photo": { "label": "[PRODUCT PHOTO]", "color": "butter",
-               "src": "assets/images/moonlit-pier.jpg", "alt": "A hand holding a canvas painting of a wooden pier on a lake under a full moon and a starry sky" }
+    "photo": { "src": "assets/images/forest-river.jpg", "alt": "A hand holding a canvas painting of a river winding through dark pine trees below a grey mountain" }
   },
   {
     "kicker": "Painting · Original",
-    "title": "[PAINTING TITLE]",
-    "tape": { "class": "tape--center tape--paper", "rotate": "n4" },
-    "photo": { "label": "[PRODUCT PHOTO]", "color": "blush",
-               "src": "assets/images/mountain-sunset.jpg", "alt": "A hand holding a canvas painting of a sunset behind black hills reflected in orange water" }
+    "title": "Moonlit Pier",
+    "text": "A wooden pier reaches onto a lake beneath a full moon and starry sky.",
+    "tape": { "class": "tape--center tape--paper", "rotate": "6" },
+    "photo": { "src": "assets/images/moonlit-pier.jpg", "alt": "A hand holding a canvas painting of a wooden pier on a lake under a full moon and a starry sky" }
   },
   {
-    "kicker": "[CATEGORY] · Small batch",
-    "title": "[PRODUCT NAME]",
+    "kicker": "Painting · Original",
+    "title": "Mountain Sunset",
+    "text": "A sunset sits behind dark hills and reflects across orange water.",
+    "tape": { "class": "tape--center tape--paper", "rotate": "n4" },
+    "photo": { "src": "assets/images/mountain-sunset.jpg", "alt": "A hand holding a canvas painting of a sunset behind black hills reflected in orange water" }
+  },
+  {
+    "kicker": "Painting · Original",
+    "title": "Snowy Cottage",
+    "text": "A lit cottage sits under a snow-covered roof on a snowy night.",
     "tape": { "class": "tape--center tape--paper", "rotate": "4" },
-    "photo": { "label": "[PRODUCT PHOTO]", "color": "lilac",
-               "src": "assets/images/snowy-cottage.jpg", "alt": "A hand holding a canvas painting of a lit cottage under a snow-covered roof on a snowy night" }
+    "photo": { "src": "assets/images/snowy-cottage.jpg", "alt": "A hand holding a canvas painting of a lit cottage under a snow-covered roof on a snowy night" }
   }
 ]

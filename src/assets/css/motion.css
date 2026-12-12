@@ -1,0 +1,83 @@
+/* ==========================================================================
+   SanebyDesign — styles for the scroll-driven interactions (motion.js)
+   Loaded after style.css. Colours and fonts come from its :root tokens.
+   Everything that depends on JavaScript is scoped to classes motion.js adds,
+   so without scripts (or with reduced motion) the page is fully static.
+   ========================================================================== */
+
+.motion-pending .hero {
+  visibility: hidden;
+}
+
+/* Sticky header (hides on the way down, returns on the way up) ------------- */
+
+.has-motion .site-header {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  background: var(--color-paper);
+  /* extend the background to the edges of the window */
+  box-shadow: 0 0 0 100vmax var(--color-paper);
+  clip-path: inset(0 -100vmax);
+  transition: translate 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.has-motion .site-header.is-hidden:not(:focus-within) {
+  translate: 0 -100%;
+}
+
+/* Reading progress --------------------------------------------------------- */
+
+.scroll-progress {
+  position: fixed;
+  inset: 0 0 auto;
+  z-index: 30;
+  height: 4px;
+  background: var(--color-accent);
+  transform: scaleX(0);
+  transform-origin: left;
+  pointer-events: none;
+}
+
+/* Ribbon becomes a scroll-reactive marquee --------------------------------- */
+
+.ribbon.is-marquee {
+  display: block;
+  overflow: hidden;
+  padding-inline: 0;
+  white-space: nowrap;
+}
+
+.ribbon__track {
+  display: flex;
+  width: max-content;
+}
+
+.ribbon__group {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: 40px;
+  padding-right: 40px;
+}
+
+.ribbon.is-marquee .ribbon__star {
+  display: inline;
+}
+
+/* Contact: the 4px top rules draw themselves in ---------------------------- */
+
+.has-motion .feature {
+  position: relative;
+  border-top-color: transparent;
+}
+
+.has-motion .feature::before {
+  content: "";
+  position: absolute;
+  inset: -4px 0 auto;
+  height: 4px;
+  background: var(--color-ink);
+  transform: scaleX(var(--rule, 1));
+  transform-origin: left;
+}

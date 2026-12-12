@@ -1,19 +1,19 @@
 {% import "macros/ui.njk" as ui %}
 <section id="top" class="hero container split">
   <div class="hero__intro">
-    <span class="hero__tag rotate-n2">handmade, one at a time</span>
-    <h1 class="heading-1">Paintings, scrapbooks and other things I couldn't stop making.</h1>
-    <p class="lead lead--lg">Everything here started as a page in my portfolio. This is where the finished pieces get their moment.</p>
+    <span class="hero__tag rotate-n2">drawn by hand, one little world at a time</span>
+    <h1 class="heading-1">A small collection of skies, stories and things made by hand.</h1>
+    <p class="lead lead--lg">I'm Tahsin. I make original paintings and handmade paper pieces, following an idea wherever it leads.</p>
     <div class="hero__actions">
       <a class="btn btn--accent btn--shadow" href="#work">Explore the work</a>
-      <a class="text-link" href="#portfolio">See the full portfolio</a>
+      <a class="text-link" href="#about">A little about the artist</a>
     </div>
   </div>
 
   <div class="hero__gallery">
     {{ ui.polaroid(
-      caption = "Sun by the Sea, 2026",
-      photo = { label: "[YOUR BEST PAINTING — PHOTO]", color: "periwinkle", class: "photo--lg", src: "assets/images/sun-by-the-sea.jpg", alt: "A hand holding a small canvas painting of a yellow sun over a blue sea with white waves" },
+      caption = "Sun by the Sea",
+      photo = { src: "assets/images/sun-by-the-sea.jpg", alt: "A hand holding a small canvas painting of a yellow sun over a blue sea with white waves" },
       rotate = "n3",
       tape = { class: "tape--center", rotate: "n4" },
       large = true,
@@ -22,14 +22,14 @@
 
     {{ ui.polaroid(
       caption = "Birthmate's Birthday",
-      photo = { label: "[SCRAPBOOK SPREAD — PHOTO]", color: "butter", class: "photo--spread", src: "assets/images/birthmates-birthday.jpg", alt: "A handmade purple birthday scrapbook spread with photos of a little girl, felt stars and bunnies, and a Happy Birthday banner" },
+      photo = { class: "photo--spread", src: "assets/images/birthmates-birthday.jpg", alt: "A handmade purple birthday scrapbook spread with photos of a little girl, felt stars and bunnies, and a Happy Birthday banner" },
       rotate = "4",
       tape = { class: "tape--right tape--red", rotate: "6" }
     ) }}
 
     {{ ui.polaroid(
       caption = "City Love",
-      photo = { label: "[ANOTHER CREATION — PHOTO]", color: "blush", class: "photo--square", src: "assets/images/city-love.jpg", alt: "A hand holding a sketchbook painting of a sunset city with birds on wires and a handwritten Bengali verse" },
+      photo = { class: "photo--square", src: "assets/images/city-love.jpg", alt: "A hand holding a sketchbook painting of a sunset city with birds on wires and a handwritten Bengali verse" },
       rotate = "n2",
       tape = { class: "tape--left", rotate: "n5" }
     ) }}

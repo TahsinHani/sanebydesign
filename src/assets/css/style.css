@@ -59,12 +59,10 @@
   --color-white: #FFFFFF;
   --color-on-dark-soft: #C9C5E6;
 
-  /* Swatches (cards, photo placeholders) */
+  /* Swatches */
   --color-sun: #F6BD3F;
-  --color-butter: #F9D98A;
   --color-periwinkle: #C9D2F7;
   --color-blush: #F4C2B8;
-  --color-lilac: #D9D4EC;
 
   /* Masking tape */
   --tape-sun: rgba(246, 189, 63, 0.85);
@@ -323,12 +321,6 @@ h3 {
   color: var(--color-ink);
 }
 
-.btn--outline {
-  padding: 10px 20px;
-  border: var(--border);
-  font-size: inherit;
-}
-
 .btn--shadow {
   box-shadow: 5px 5px 0 var(--color-ink);
 }
@@ -338,10 +330,6 @@ h3 {
   padding-block: 12px;
   font-weight: 700;
   text-underline-offset: 5px;
-}
-
-.icon {
-  flex-shrink: 0;
 }
 
 /* Polaroid-style photo frame --------------------------------------------- */
@@ -377,6 +365,7 @@ h3 {
 
 .tape {
   position: absolute;
+  z-index: 3; /* stays above photos, including while they tilt */
   top: -12px;
   width: 72px;
   height: 24px;
@@ -412,30 +401,10 @@ h3 {
   background: var(--tape-paper);
 }
 
-/* Photo slot ------------------------------------------------------------
-   Holds placeholder text for now. Drop an <img> inside and it fills the
-   frame automatically. */
+/* Photo frame ------------------------------------------------------------ */
 
 .photo {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  height: 300px;
-  padding: 12px;
   overflow: hidden;
-  color: var(--color-ink);
-  font-size: 0.9rem;
-  font-weight: 700;
-  text-align: center;
-}
-
-.photo--lg {
-  padding: 16px;
-  font-size: 0.95rem;
-}
-
-.photo:has(> img) {
-  padding: 0;
 }
 
 .photo > img {
@@ -644,14 +613,6 @@ h3 {
 
 /* Latest work ------------------------------------------------------------ */
 
-.work__head {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: flex-end;
-  justify-content: space-between;
-  gap: 20px;
-}
-
 .work__grid {
   --grid-min: 250px;
 }
@@ -696,6 +657,12 @@ h3 {
   line-height: 1.2;
 }
 
+.product-card__text {
+  color: var(--color-ink-soft);
+  font-size: 0.95rem;
+  line-height: 1.5;
+}
+
 
 /* Portfolio / process ---------------------------------------------------- */
 
@@ -723,16 +690,10 @@ h3 {
   margin-top: clamp(16px, 3vw, 48px);
 }
 
+/* Photos keep their own shape, so nothing is cropped */
 .process__step .photo {
-  height: clamp(140px, 12vw + 76px, 280px);
   padding: 10px;
   background: var(--color-white);
-  font-size: 0.85rem;
-}
-
-/* Real photos keep their own shape, so nothing is cropped */
-.process__step .photo:has(> img) {
-  height: auto;
 }
 
 .process__step .photo > img {
@@ -761,12 +722,7 @@ h3 {
   padding: 16px 16px 20px;
 }
 
-.about__photo .photo {
-  height: clamp(300px, 20vw + 180px, 540px);
-}
-
-/* The real photo keeps its own shape, so nothing is cropped */
-.about__photo .photo:has(> img),
+/* The photo keeps its own shape, so nothing is cropped */
 .about__photo .photo > img {
   height: auto;
 }
@@ -902,12 +858,9 @@ h3 {
    ========================================================================== */
 
 /* Background swatches */
-.bg-paper      { background: var(--color-paper); }
 .bg-sun        { background: var(--color-sun); }
-.bg-butter     { background: var(--color-butter); }
 .bg-periwinkle { background: var(--color-periwinkle); }
 .bg-blush      { background: var(--color-blush); }
-.bg-lilac      { background: var(--color-lilac); }
 
 /* Hand-placed tilt */
 .rotate-n5 { transform: rotate(-5deg); }

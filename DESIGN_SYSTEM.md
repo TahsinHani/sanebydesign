@@ -19,16 +19,14 @@ kickers, thick ink borders and hard offset shadows on a soft paper background.
 | `--color-white` | `#FFFFFF` | White bands, polaroid frames, button text |
 | `--color-on-dark-soft` | `#C9C5E6` | Lead text on dark band |
 | `--color-sun` | `#F6BD3F` | Hero tag, CTA card, sun button, ribbon star, sun eyebrow |
-| `--color-butter` | `#F9D98A` | Swatch |
 | `--color-periwinkle` | `#C9D2F7` | Swatch |
 | `--color-blush` | `#F4C2B8` | Swatch |
-| `--color-lilac` | `#D9D4EC` | Swatch |
 | `--tape-sun` | `rgba(246,189,63,.85)` | Default masking tape |
 | `--tape-red` | `rgba(207,59,34,.75)` | Red tape variant |
 | `--tape-paper` | `--color-paper` (`#F5F3F8`) | Tape on the work cards |
 
 Accent alternates documented in CSS: `#2F4BD8` blue, `#0F7B6C` teal, `#B4307A` magenta.
-Swatch utilities: `.bg-paper | sun | butter | periwinkle | blush | lilac` (used by cards & photo slots via `color` in data).
+Swatch utilities: `.bg-sun | periwinkle | blush` (collection cards, via `color` in data).
 
 No dark-mode / `prefers-color-scheme` handling exists.
 
@@ -85,16 +83,15 @@ Other component gaps are mostly fixed px (4–28px) or local `clamp()`s.
 
 | Macro | Notes |
 | --- | --- |
-| `arrowIcon(size=14)` | Inline SVG ↗, `aria-hidden` |
-| `photoSlot(photo)` | `{label, color, class?, src?, alt?}`; placeholder text or lazy `<img>` (object-fit cover). Default height 300px; `.photo--lg` |
+| `photoSlot(photo)` | `{src, alt, class?}`; lazy `<img>` in a frame |
 | `polaroid(caption, photo, rotate, tape, large, class)` | White frame + tape + handwritten caption; `.polaroid--lg` |
 | `sectionHead(eyebrow, title, wide)` | Eyebrow + `.heading-2`, max 40rem (`wide` 44rem) |
 | `collectionCard(item)` | Numbered colored card link, min-height clamp, hard shadow |
-| `productCard(item)` | Photo (5/7 aspect, shown whole with `object-fit: contain`, white square-cornered frame, `--shadow-card`), optional masking tape (`tape: {class, rotate}`), kicker/title |
+| `productCard(item)` | Photo (5/7 aspect, shown whole, white frame), optional masking tape, kicker, title, optional `text` |
 | `processStep(step)` | Photo + hand caption; `offset` pushes it down; optional rotate |
 | `feature(title)` | Column with top rule; body via `{% call %}` |
 
-Buttons: `.btn` (pill, 16×30 padding, 700) + `--sm`, `--lg`, `--accent`, `--ink`, `--sun`, `--outline`, `--shadow`.
+Buttons: `.btn` (pill, 16×30 padding, 700) + `--sm`, `--lg`, `--accent`, `--ink`, `--sun`, `--shadow`.
 `.text-link`: bold underlined link, 12px block padding for tap target.
 Tape: `.tape` + `--center`, `--wide`, `--left`, `--right`, `--red`.
 
@@ -105,10 +102,16 @@ a macro call with another value produces a class with no style.
 
 ## Interactions & animation
 
-- **No animations, transitions or keyframes** anywhere. Tilts are static transforms.
-- Hover: plain links change to `--color-ink-soft`; buttons, brand and collection cards explicitly keep the same colors on hover (no hover effect).
+- Lenis smooth scroll (`lerp` 0.09); touch devices keep native scrolling. In-page links glide and move focus.
+- Entrances use `power3/4.out`, about 0.9–1.2s, once on enter. Scrubbed motion: hero parallax, process cards,
+  about photo and text, quote, CTA card.
+- Header hides on scroll down and returns on scroll up; accent progress bar on top; ribbon is a marquee
+  driven by scroll direction and speed.
+- Latest work cards land one after another.
+- Fine pointers: cards tilt toward the cursor, buttons lean into it. Tape stays above photos.
+- Reduced motion or no JavaScript: a static page. Tilts are then plain CSS transforms.
+- Hover: plain links change to `--color-ink-soft`; buttons, brand and collection cards keep their colors.
 - No custom `:focus` / `:focus-visible` styles (browser defaults apply).
-- No JavaScript-driven behavior; navigation is in-page anchor links.
 
 ## Responsive rules
 

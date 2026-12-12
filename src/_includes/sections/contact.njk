@@ -1,19 +1,19 @@
 {% import "macros/ui.njk" as ui %}
 <section class="band--white">
   <div class="container section section-stack">
-    {{ ui.sectionHead("like something you see?", "Look around, then say hello.") }}
+    {{ ui.sectionHead("a little more from the studio", "Look closer; there's a small story in every detail.", wide = true) }}
 
     <div class="auto-grid contact__grid">
-      {% call ui.feature("Browse the showcase") %}
-        Paintings, scrapbooks and everything else, each with close-up photos and the details of how it was made.
+      {% call ui.feature("Browse the work") %}
+        Original paintings, handmade scrapbooks and small sketchbook pieces, all gathered in one place.
       {% endcall %}
 
-      {% call ui.feature("Follow the process") %}
-        Each piece links to its page in my portfolio, from the first sketch to the finished work.
+      {% call ui.feature("Notice the details") %}
+        Look closely at the colours, little marks and details that make each work one of a kind.
       {% endcall %}
 
-      {% call ui.feature("Get in touch") %}
-        Curious about a piece, or have an idea to make together? Write to me at {{ site.email }} or on {{ site.social }}.
+      {% call ui.feature("Made by one pair of hands") %}
+        Each line, layer and small detail is put there by Tahsin, slowly and by hand.
       {% endcall %}
     </div>
 

@@ -2,7 +2,7 @@
   {
     "number": "01",
     "title": "Paintings",
-    "text": "Original pieces in [YOUR MEDIUM — e.g. acrylic, watercolour]. Each one exists exactly once.",
+    "text": "Original little worlds in colour, from quiet pine forests to moonlit water. Each painting is its own one-off.",
     "cta": "Browse paintings",
     "href": "#work",
     "color": "periwinkle"
@@ -10,16 +10,16 @@
   {
     "number": "02",
     "title": "Scrapbooks",
-    "text": "Cut, layered and bound by hand. Ready-made books, or one built around your own memories.",
+    "text": "Cut, layered and assembled by hand, with details chosen to make each page feel personal.",
     "cta": "Browse scrapbooks",
     "href": "#work",
     "color": "sun"
   },
   {
     "number": "03",
-    "title": "Everything else",
-    "text": "[YOUR OTHER CREATIONS — e.g. cards, journals, bookmarks, wall hangings].",
-    "cta": "Browse the rest",
+    "title": "Sketchbook pieces",
+    "text": "Small scenes, studies and experiments that begin on a page and grow into little worlds.",
+    "cta": "Explore the pieces",
     "href": "#work",
     "color": "blush"
   }

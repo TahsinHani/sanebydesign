@@ -1,20 +1,15 @@
 {
-  "title": "SanebyDesign",
-  "description": "Paintings, scrapbooks and other handmade things. Everything here started as a page in my portfolio.",
+  "title": "SanebyDesign — Hand-drawn paintings by Tahsin",
+  "description": "Hand-drawn paintings, little paper stories and one-of-a-kind work by Tahsin.",
 
   "brand": "SanebyDesign",
   "name": "Tahsin",
   "tagline": "makes things",
-  "email": "[YOUR EMAIL]",
-  "social": "[YOUR SOCIAL]",
-  "city": "[YOUR CITY]",
-  "portfolioUrl": "[YOUR PORTFOLIO URL]",
-  "instagramUrl": "[YOUR INSTAGRAM URL]",
 
   "nav": [
     { "label": "Collections", "href": "#collections" },
     { "label": "Showcase", "href": "#work" },
     { "label": "About me", "href": "#about" },
-    { "label": "Portfolio", "href": "#portfolio", "icon": true }
+    { "label": "Portfolio", "href": "#portfolio" }
   ]
 }

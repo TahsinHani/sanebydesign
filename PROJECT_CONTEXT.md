@@ -12,7 +12,7 @@ handmade work. It acts as a "showcase" that points visitors to a separate, exter
 - npm package name: `sanebydesign`.
 - Scope: **one page for now** (confirmed). Hosting: GitHub Pages from the GitHub repo (confirmed).
 - This folder is the whole project; there is no related work elsewhere (confirmed).
-- Owner details (name, email, city, links) are still placeholders.
+- No contact details or external links are published; the owner hasn't supplied them.
 
 ## Tech stack
 
@@ -22,7 +22,7 @@ handmade work. It acts as a "showcase" that points visitors to a separate, exter
 | Templating | Nunjucks (`templateFormats: ["njk"]`) |
 | Module type | ESM (`"type": "module"`, `eleventy.config.js` uses `export default`) |
 | Styling | One hand-written CSS file, custom properties, no preprocessor/framework |
-| JavaScript | None in the browser |
+| JavaScript | Lenis + GSAP (ScrollTrigger, SplitText), self-hosted from npm; interactions in `assets/js/motion.js` |
 | Fonts | Self-hosted woff2 (Latin subset): Bricolage Grotesque, Urbanist, Satisfy |
 | Hosting | GitHub Pages via GitHub Actions (`.github/workflows/deploy.yml`) |
 | Node | README requires 18+; workflow uses 24; local machine has v24.15.0 |
@@ -50,35 +50,42 @@ src/
     partials/header.njk, footer.njk
     sections/hero, ribbon, collections, work, portfolio, about, contact, cta (.njk)
     macros/ui.njk              reusable components (see DESIGN_SYSTEM.md)
-  assets/css/style.css         all styles (896 lines)
+  assets/css/style.css         base styles
+  assets/css/motion.css        styles for the interactions
+  assets/js/motion.js          scroll-driven interactions
+  assets/images/               11 artwork photos
   assets/fonts/                3 woff2 files + OFL.txt + LICENSE-Satisfy.txt
-_archive/Art Studio Landing Page – Landing page.html   original bundled design export (~435 KB)
 _site/                         generated output (gitignored)
 ```
-
-There is no `src/assets/images/` folder yet — no real photos have been added.
 
 ## Page sections (in render order)
 
 | # | Section | Anchor | Data source | Content |
 | --- | --- | --- | --- | --- |
-| – | Header | – | `site.nav` | Brand + tagline, nav (Collections, Showcase, About me, Portfolio ↗), "Explore the work" button |
-| 1 | Hero | `#top` | inline | Highlighter tag, H1, lead, CTA + text link; 3 taped polaroids (1 large) |
-| 2 | Ribbon | – | `ribbon.json` | Dark uppercase strip with ✳ separators; `aria-hidden="true"` |
+| – | Header | – | `site.nav` | Brand + tagline, nav, "Explore the work" button |
+| 1 | Hero | `#top` | inline | Tag, H1, lead, CTA + text link; 3 taped polaroids |
+| 2 | Ribbon | – | `ribbon.json` | Dark strip, marquee when animated; `aria-hidden="true"` |
 | 3 | Collections | `#collections` | `categories.json` | 3 numbered colored cards |
 | 4 | Latest work | `#work` | `works.json` | 4 product cards on a white band |
-| 5 | Portfolio/process | `#portfolio` | `process.json` | Dark band; intro + button to external portfolio; 3 process photos |
-| 6 | About | `#about` | inline + `site.name` | Large polaroid, story text, handwritten signature |
-| 7 | Contact | – | inline + `site.email/social` | 3 feature columns + testimonial card on white band |
-| 8 | CTA | – | inline + `site.email` | Sun-yellow card, button + mailto link |
-| – | Footer | – | `site` | Brand, Portfolio/Instagram/Email links, "Made by hand in {city}" |
+| 5 | Little scenes | `#portfolio` | `process.json` | Dark band; intro + button to `#work`; 3 photos |
+| 6 | About | `#about` | inline + `site.name` | Large polaroid, story, signature |
+| 7 | More from the studio | – | inline | 3 feature columns + quote card |
+| 8 | CTA | – | inline | Sun-yellow card with button |
+| – | Footer | – | `site` | Brand, in-page links, note |
+
+## Interactions
+
+- `layouts/base.njk` loads the libraries and `assets/js/motion.js`; `eleventy.config.js` copies the library
+  files from `node_modules` to `assets/vendor/` (no CDN).
+- The script hooks onto class names and section ids, so renaming them in a section can break it.
+- Content is visible without JavaScript; with `prefers-reduced-motion` nothing animates.
+- The earlier static page and the separate `motion.html` preview were merged into this one page (2026-12-12).
 
 ## Data flow
 
 `_data/*.json` → Eleventy global data (`site`, `categories`, `works`, `process`, `ribbon`) →
 sections loop over arrays and render via `ui.*` macros. Adding/removing a JSON entry changes the page
-without markup edits. Photos: add `src` + `alt` to an item's `photo` object and the `photoSlot` macro
-swaps placeholder text for a lazy-loaded `<img>`.
+without markup edits. Each item's `photo` object needs `src` and `alt`.
 
 ## Deployment
 
@@ -92,12 +99,12 @@ upload-pages-artifact@v5, deploy-pages@v5) were not verified during the audit.
 
 ## Key decisions (evidenced in code/comments)
 
-1. **Static, zero-JS output.** README states "no JavaScript in the browser"; nothing interactive is scripted.
+1. **Static output, progressive enhancement.** The HTML is complete without JavaScript; scripts only add motion.
 2. **Data-driven content.** Repeating content lives in JSON so the owner can edit without touching markup.
 3. **Component macros** in one file (`ui.njk`) for all repeated UI.
 4. **Relative URLs everywhere** so the site works from a GitHub Pages sub-path or a root domain.
 5. **Self-hosted fonts** (Latin subset), with licences kept alongside; preloads for the two main fonts.
-6. **Font change from the original design.** The `_archive` export used Bricolage Grotesque + **Caveat** +
+6. **Font change from the original design.** The original design export (in git history at commit `cd2e19e`) used Bricolage Grotesque + **Caveat** +
    **DM Sans**; the current build uses Bricolage + **Satisfy** (hand) + **Urbanist** (body). Stale
    `caveat-latin.woff2` / `dm-sans-latin.woff2` still sit in `_site/assets/fonts/` from older builds
    (Eleventy doesn't clean output). Reason for the change isn't recorded. The owner has confirmed the
@@ -106,7 +113,7 @@ upload-pages-artifact@v5, deploy-pages@v5) were not verified during the audit.
    and intrinsic `auto-fit` grids instead of many breakpoints.
 8. **Port 8090** for the dev server because 8080 is used by another local site.
 9. **Re-themeable accent:** `--color-accent` with three documented alternates (blue, teal, magenta).
-10. **Placeholders in `[SQUARE BRACKETS]`** mark every piece of owner-specific content.
+10. **Only real content is published:** unfinished links and contact fields were removed rather than shown as placeholders.
 
 ## Verification done during audit
 

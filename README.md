@@ -3,7 +3,8 @@
 A single-page site for showcasing handmade paintings, scrapbooks and other work.
 
 It is built with [Eleventy](https://www.11ty.dev/): the page is split into small Nunjucks templates
-and reusable components, then compiled to one plain static `index.html` (no JavaScript in the browser).
+and reusable components, then compiled to one static `index.html`. Lenis smooth scroll and GSAP
+ScrollTrigger add the scroll animations; visitors who prefer reduced motion see the page without them.
 
 ## Getting started
 
@@ -40,10 +41,10 @@ Not using GitHub? Run `npm run build` and upload the contents of `_site/` to any
 ├── src/
 │   ├── index.njk                 The page: lists its sections in order
 │   ├── _data/                    Content, edited as JSON
-│   │   ├── site.json             Name, email, links, city, nav (used everywhere)
+│   │   ├── site.json             Name, title, description, nav
 │   │   ├── categories.json       "What I make" cards
 │   │   ├── works.json            "Latest work" product cards
-│   │   ├── process.json          Sketch → mess → piece steps
+│   │   ├── process.json          Photos in the "Little scenes" band
 │   │   └── ribbon.json           Words in the dark strip under the hero
 │   ├── _includes/
 │   │   ├── layouts/base.njk      <html>/<head>, wraps every page with header + footer
@@ -51,13 +52,14 @@ Not using GitHub? Run `npm run build` and upload the contents of `_site/` to any
 │   │   ├── sections/             One file per page section (hero, work, about, …)
 │   │   └── macros/ui.njk         Reusable components (see below)
 │   └── assets/
-│       ├── css/style.css         All styles: tokens → base → layout → components → sections → utilities
+│       ├── css/                  style.css (base) and motion.css (interactions)
+│       ├── js/motion.js          Scroll animations
+│       ├── images/               Artwork photos
 │       └── fonts/                Self-hosted fonts: Bricolage Grotesque (headings), Urbanist (body),
 │                                 Satisfy (handwritten accents) + their licence files (keep with the fonts)
 ├── .github/workflows/deploy.yml  Builds and publishes to GitHub Pages
 ├── eleventy.config.js
-├── package.json
-└── _archive/                     Original exported bundle, kept for reference; safe to delete
+└── package.json
 ```
 
 `_site/` and `node_modules/` are generated. Don't edit them.
@@ -66,14 +68,13 @@ Not using GitHub? Run `npm run build` and upload the contents of `_site/` to any
 
 | Macro | Renders |
 | --- | --- |
-| `photoSlot(photo)` | A photo frame. Shows placeholder text until you give it an image |
+| `photoSlot(photo)` | A photo frame |
 | `polaroid(caption, photo, rotate, tape, large, class)` | Taped, tilted photo with handwritten caption |
 | `sectionHead(eyebrow, title, wide)` | Handwritten kicker + section heading |
 | `collectionCard(item)` | Numbered category card |
-| `productCard(item)` | Photo, category label and title |
+| `productCard(item)` | Photo, category label, title and short description |
 | `processStep(step)` | Photo + caption in the process strip |
 | `feature(title)` | Column with a heading; body goes inside `{% call %}…{% endcall %}` |
-| `arrowIcon(size)` | The ↗ link icon |
 
 Use them in any template after importing:
 
@@ -84,20 +85,17 @@ Use them in any template after importing:
 
 ## Customising
 
-**Your details.** Fill in `src/_data/site.json` once and the name, email, links and city update everywhere.
-Remaining placeholders are in `[SQUARE BRACKETS]` in the data files and `src/_includes/sections/`.
+**Text.** Edit `src/_data/*.json` for the name, title, nav and cards, and `src/_includes/sections/` for
+section headings and paragraphs.
 
 **Adding or removing work.** Add or remove an entry in `works.json`, `categories.json` or `process.json`.
 The page markup doesn't need to change.
 
-**Photos.** Put images in `src/assets/images/` and add `src` and `alt` to that item's `photo`:
+**Photos.** Put images in `src/assets/images/` and point that item's `photo` at them:
 
 ```json
-"photo": { "label": "[PRODUCT PHOTO]", "color": "periwinkle",
-           "src": "assets/images/sunflowers.jpg", "alt": "Acrylic painting of sunflowers" }
+"photo": { "src": "assets/images/sunflowers.jpg", "alt": "Acrylic painting of sunflowers" }
 ```
-
-The image fills the frame automatically. `color` stays as the background while it loads.
 
 **Accent colour.** Change `--color-accent` at the top of `src/assets/css/style.css`.
 Alternates from the original design: `#2F4BD8` (blue), `#0F7B6C` (teal), `#B4307A` (magenta).

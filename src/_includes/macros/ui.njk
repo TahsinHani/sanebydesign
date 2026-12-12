@@ -4,22 +4,11 @@
 #}
 
 
-{# Diagonal "external" arrow --------------------------------------------- #}
-{% macro arrowIcon(size = 14) -%}
-<svg class="icon" aria-hidden="true" width="{{ size }}" height="{{ size }}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7"/><path d="M8 7h9v9"/></svg>
-{%- endmacro %}
-
-
-{# Photo slot -------------------------------------------------------------
-   photo: { label, color, class?, src?, alt? }
-   Shows `label` as placeholder text until `src` is set. #}
+{# Photo -----------------------------------------------------------------
+   photo: { src, alt, class? } #}
 {% macro photoSlot(photo) -%}
-<div class="photo bg-{{ photo.color }}{% if photo.class %} {{ photo.class }}{% endif %}">
-  {%- if photo.src -%}
-    <img src="{{ photo.src }}" alt="{{ photo.alt }}" loading="lazy">
-  {%- else -%}
-    {{ photo.label }}
-  {%- endif -%}
+<div class="photo{% if photo.class %} {{ photo.class }}{% endif %}">
+  <img src="{{ photo.src }}" alt="{{ photo.alt }}" loading="lazy">
 </div>
 {%- endmacro %}
 
@@ -71,6 +60,9 @@
   <div class="product-card__meta">
     <span class="product-card__kicker">{{ item.kicker }}</span>
     <h3 class="product-card__title">{{ item.title }}</h3>
+    {%- if item.text %}
+    <p class="product-card__text">{{ item.text }}</p>
+    {%- endif %}
   </div>
 </article>
 {%- endmacro %}
