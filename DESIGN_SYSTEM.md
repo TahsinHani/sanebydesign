@@ -36,18 +36,19 @@ No dark-mode / `prefers-color-scheme` handling exists.
 | --- | --- | --- |
 | `--font-display` | Bricolage Grotesque (variable 200–800) | h1–h3, brand, card titles, ribbon, testimonial |
 | `--font-body` | Urbanist (variable 100–900) | Body text, buttons |
-| `--font-hand` | Satisfy (400 only) | Eyebrows, captions, hero tag, signature, taglines |
+| `--font-hand` | Satisfy (400 only) | Eyebrows, captions, hero tag, taglines |
 
 `--font-hand-weight: 400` — Satisfy must never be bolded. All `font-display: swap`.
 
 | Class | Size | Weight / leading / tracking |
 | --- | --- | --- |
-| body | 1.0625rem | 400 / 1.6 |
-| `.heading-1` | `clamp(2.6rem, 6vw, 5.25rem)` | 800 / 1.02 / -0.03em, balanced |
-| `.heading-2` | `clamp(2rem, 4vw, 3.75rem)` | 800 / 1.05 / -0.025em |
-| `.heading-cta` | `clamp(2.2rem, 5vw, 4.5rem)`, max 46rem | 800 / 1.02 / -0.03em, balanced |
+| body | 1.125rem (18px) | 400 / 1.6 |
+| `.heading-1` | `clamp(2.6rem, 8.2vw, 5.25rem)` (84px) | 800 / 1.02 / -0.03em, balanced |
+| `.heading-2` | `clamp(2rem, 5.1vw, 3.25rem)` (52px) | 800 / 1.05 / -0.025em |
+| `.heading-cta` | `clamp(2.2rem, 5.1vw, 3.25rem)` (52px), max 46rem | 800 / 1.02 / -0.03em, balanced |
 | `.eyebrow` | 1.75rem (`--plain`: 1.9rem, inherits color) | hand font, accent (`--sun`: sun) |
-| `.lead` | 1.15rem (`--lg` 1.2rem), max 34rem | ink-soft; `--on-dark` max 32rem |
+| `.lead` | body size, max 34rem | ink-soft; `--on-dark` max 32rem |
+| Painting titles (`.product-card__title`, `.polaroid__caption`, `.process__caption`) | 1.25rem (20px) | 600 display / hand font |
 | `.product-card__kicker` / `.ribbon` | 0.85rem / 1.05rem | uppercase, 0.08em tracking |
 
 ## Spacing & layout tokens
@@ -57,8 +58,7 @@ No dark-mode / `prefers-color-scheme` handling exists.
 | `--page-width` | 1920px (outer `.page` frame; bands stop here) |
 | `--content-width` | 1440px (`.container` = this + 2 × gutter) |
 | `--gutter` | `clamp(16px, 4vw, 48px)` |
-| `--section-space` | `clamp(64px, 6vw + 24px, 128px)` |
-| `--section-space-lg` | `clamp(72px, 6vw + 32px, 144px)` |
+| `--section-space` | `120px` (every section except the hero) |
 | `--stack-gap` | `clamp(32px, 3vw + 12px, 64px)` |
 
 Other component gaps are mostly fixed px (4–28px) or local `clamp()`s.
@@ -73,11 +73,11 @@ Other component gaps are mostly fixed px (4–28px) or local `clamp()`s.
 ## Layout primitives
 
 - `.container` — centered, max content width + gutters.
-- `.section` / `.section--lg` — vertical padding.
+- `.section` — vertical padding.
 - `.section-stack` — column flex with `--stack-gap`.
 - `.split` — 2-col `auto-fit` grid, collapses to 1 below `--split-min` (420px; About uses 380px).
 - `.auto-grid` — card grid, `--grid-min` per use: collections 300px, work 250px, contact 280px.
-- `.band--white` (white with top/bottom ink border), `.band--dark` (ink background).
+- `.band--white` (white, no divider lines), `.band--dark` (ink background).
 
 ## Components (`src/_includes/macros/ui.njk`)
 

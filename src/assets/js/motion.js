@@ -340,17 +340,6 @@
           }),
       });
     });
-
-    gsap.fromTo(
-      ".about__signature",
-      { clipPath: "inset(-20% 100% -20% 0)" },
-      {
-        clipPath: "inset(-20% -5% -20% 0)",
-        duration: 1.6,
-        ease: "power1.inOut",
-        scrollTrigger: { trigger: ".about__signature", start: "top 90%" },
-      }
-    );
   }
 
   /* Contact: rules draw, quote inks in word by word ------------------------ */

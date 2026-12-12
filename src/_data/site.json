@@ -3,13 +3,11 @@
   "description": "Hand-drawn paintings, little paper stories and one-of-a-kind work by Tahsin.",
 
   "brand": "SanebyDesign",
-  "name": "Tahsin",
   "tagline": "makes things",
 
   "nav": [
-    { "label": "Collections", "href": "#collections" },
-    { "label": "Showcase", "href": "#work" },
-    { "label": "About me", "href": "#about" },
-    { "label": "Portfolio", "href": "#portfolio" }
+    { "label": "Collections", "href": "#work" },
+    { "label": "Showcase", "href": "#portfolio" },
+    { "label": "About SanebyDesign", "href": "#about" }
   ]
 }

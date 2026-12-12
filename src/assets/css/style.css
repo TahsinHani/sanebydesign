@@ -81,8 +81,7 @@
   --page-width: 1920px;
   --content-width: 1440px;
   --gutter: clamp(16px, 4vw, 48px);
-  --section-space: clamp(64px, 6vw + 24px, 128px);
-  --section-space-lg: clamp(72px, 6vw + 32px, 144px);
+  --section-space: 120px; /* top and bottom of every section except the hero */
   --stack-gap: clamp(32px, 3vw + 12px, 64px);
 
   /* Borders & shadows */
@@ -109,7 +108,7 @@ body {
   background: var(--color-paper);
   color: var(--color-ink);
   font-family: var(--font-body);
-  font-size: 1.0625rem;
+  font-size: 1.125rem;
   line-height: 1.6;
 }
 
@@ -162,10 +161,6 @@ h3 {
   padding-block: var(--section-space);
 }
 
-.section--lg {
-  padding-block: var(--section-space-lg);
-}
-
 /* Vertical stack of a section heading + its content */
 .section-stack {
   display: flex;
@@ -195,8 +190,6 @@ h3 {
 /* Full-width bands */
 .band--white {
   background: var(--color-white);
-  border-top: var(--border);
-  border-bottom: var(--border);
 }
 
 .band--dark {
@@ -210,7 +203,7 @@ h3 {
 
 .heading-1 {
   font-weight: 800;
-  font-size: clamp(2.6rem, 6vw, 5.25rem);
+  font-size: clamp(2.6rem, 8.2vw, 5.25rem);
   line-height: 1.02;
   letter-spacing: -0.03em;
   text-wrap: balance;
@@ -218,7 +211,7 @@ h3 {
 
 .heading-2 {
   font-weight: 800;
-  font-size: clamp(2rem, 4vw, 3.75rem);
+  font-size: clamp(2rem, 5.1vw, 3.25rem);
   line-height: 1.05;
   letter-spacing: -0.025em;
 }
@@ -226,7 +219,7 @@ h3 {
 .heading-cta {
   max-width: 46rem;
   font-weight: 800;
-  font-size: clamp(2.2rem, 5vw, 4.5rem);
+  font-size: clamp(2.2rem, 5.1vw, 3.25rem);
   line-height: 1.02;
   letter-spacing: -0.03em;
   text-wrap: balance;
@@ -251,13 +244,8 @@ h3 {
 
 .lead {
   max-width: 34rem;
-  font-size: 1.15rem;
   color: var(--color-ink-soft);
   text-wrap: pretty;
-}
-
-.lead--lg {
-  font-size: 1.2rem;
 }
 
 .lead--on-dark {
@@ -291,11 +279,6 @@ h3 {
   font-size: 1.1rem;
   font-weight: 700;
   text-decoration: none;
-}
-
-.btn--sm {
-  padding: 12px 22px;
-  font-size: inherit;
 }
 
 .btn--lg {
@@ -353,12 +336,8 @@ h3 {
 .polaroid__caption {
   font-family: var(--font-hand);
   font-weight: var(--font-hand-weight);
-  font-size: 1.35rem;
+  font-size: 1.25rem;
   line-height: 1.1;
-}
-
-.polaroid--lg .polaroid__caption {
-  font-size: 1.5rem;
 }
 
 /* Masking tape strip ----------------------------------------------------- */
@@ -471,7 +450,7 @@ h3 {
 
 .hero {
   padding-top: clamp(32px, 4vw + 8px, 72px);
-  padding-bottom: var(--section-space);
+  padding-bottom: clamp(64px, 6vw + 24px, 128px);
 }
 
 .hero__intro {
@@ -614,7 +593,10 @@ h3 {
 /* Latest work ------------------------------------------------------------ */
 
 .work__grid {
-  --grid-min: 250px;
+  --grid-gap: 24px;
+  row-gap: 48px;
+  /* 250px cards, never more than 4 in a row */
+  --grid-min: max(250px, (100% - 3 * var(--grid-gap)) / 4);
 }
 
 .product-card {
@@ -653,13 +635,12 @@ h3 {
 
 .product-card__title {
   font-weight: 600;
-  font-size: 1.35rem;
+  font-size: 1.25rem;
   line-height: 1.2;
 }
 
 .product-card__text {
   color: var(--color-ink-soft);
-  font-size: 0.95rem;
   line-height: 1.5;
 }
 
@@ -704,7 +685,7 @@ h3 {
   color: var(--color-paper);
   font-family: var(--font-hand);
   font-weight: var(--font-hand-weight);
-  font-size: clamp(1.15rem, 1vw + 0.9rem, 1.5rem);
+  font-size: 1.25rem;
 }
 
 /* About ------------------------------------------------------------------ */
@@ -727,22 +708,11 @@ h3 {
   height: auto;
 }
 
-.about__photo .polaroid__caption {
-  font-size: 1.6rem;
-}
-
 .about__text {
   display: flex;
   flex-direction: column;
   align-items: flex-start;
   gap: 22px;
-}
-
-.about__signature {
-  font-family: var(--font-hand);
-  font-weight: var(--font-hand-weight);
-  font-size: 2.6rem;
-  line-height: 1;
 }
 
 /* Contact ---------------------------------------------------------------- */
@@ -812,20 +782,20 @@ h3 {
 
 /* Footer ----------------------------------------------------------------- */
 
-.site-footer {
-  border-top: var(--border);
-}
-
 .site-footer__inner {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
   gap: 16px 32px;
-  padding-block: 32px;
+  padding-block: 0 32px; /* the section above supplies the top space */
 }
 
 .site-footer__brand {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  column-gap: 8px;
   font-family: var(--font-display);
   font-weight: 800;
   font-size: 1.2rem;
@@ -835,6 +805,7 @@ h3 {
   font-family: var(--font-hand);
   font-weight: var(--font-hand-weight);
   font-size: 1.4rem;
+  color: var(--color-accent);
 }
 
 .site-footer__nav {
@@ -848,9 +819,11 @@ h3 {
   font-weight: 500;
 }
 
-.site-footer__note {
+.site-footer__legal {
+  font-family: var(--font-body);
+  font-weight: 400;
   color: var(--color-ink-soft);
-  font-size: 0.95rem;
+  font-size: 1.125rem;
 }
 
 

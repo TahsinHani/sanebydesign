@@ -40,9 +40,9 @@ handmade work. It acts as a "showcase" that points visitors to a separate, exter
 src/
   index.njk                    page = ordered list of section includes
   _data/                       content (Eleventy global data)
-    site.json                  brand, name, tagline, email, social, city, portfolio/instagram URLs, nav
+    site.json                  title, description, brand, tagline, nav
     categories.json            3 "What I make" cards
-    works.json                 4 "Latest work" product cards
+    works.json                 10 "Latest work" product cards
     process.json               3 process steps (sketch → mess → piece)
     ribbon.json                4 words for the dark ribbon strip
   _includes/
@@ -62,16 +62,16 @@ _site/                         generated output (gitignored)
 
 | # | Section | Anchor | Data source | Content |
 | --- | --- | --- | --- | --- |
-| – | Header | – | `site.nav` | Brand + tagline, nav, "Explore the work" button |
+| – | Header | – | `site.nav` | Brand + tagline, nav |
 | 1 | Hero | `#top` | inline | Tag, H1, lead, CTA + text link; 3 taped polaroids |
 | 2 | Ribbon | – | `ribbon.json` | Dark strip, marquee when animated; `aria-hidden="true"` |
 | 3 | Collections | `#collections` | `categories.json` | 3 numbered colored cards |
-| 4 | Latest work | `#work` | `works.json` | 4 product cards on a white band |
+| 4 | Latest work | `#work` | `works.json` | 10 product cards on a white band |
 | 5 | Little scenes | `#portfolio` | `process.json` | Dark band; intro + button to `#work`; 3 photos |
-| 6 | About | `#about` | inline + `site.name` | Large polaroid, story, signature |
+| 6 | About | `#about` | inline + `site.brand` | Large polaroid, story |
 | 7 | More from the studio | – | inline | 3 feature columns + quote card |
 | 8 | CTA | – | inline | Sun-yellow card with button |
-| – | Footer | – | `site` | Brand, in-page links, note |
+| – | Footer | – | `site` | Copyright line with brand, in-page links |
 
 ## Interactions
 
