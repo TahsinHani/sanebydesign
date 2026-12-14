@@ -47,7 +47,6 @@
           smoothScroll(),
           header(),
           hero(),
-          ribbon(),
           collections(),
           work(),
           process(),
@@ -163,46 +162,6 @@
         scrollTrigger: { trigger: ".hero", start: "top top", end: "bottom top", scrub: 0.6 },
       });
     });
-  }
-
-  /* Ribbon: endless marquee that speeds up and turns with the scroll ------- */
-
-  function ribbon() {
-    const strip = $(".ribbon");
-    const original = Array.from(strip.childNodes);
-    const items = Array.from(strip.children);
-
-    const group = document.createElement("div");
-    group.className = "ribbon__group";
-    const star = $(".ribbon__star", strip).cloneNode(true);
-    items.forEach((item) => group.append(item.cloneNode(true)));
-    group.append(star);
-
-    const track = document.createElement("div");
-    track.className = "ribbon__track";
-    /* enough copies to fill the widest frame */
-    for (let i = 0; i < 4; i++) track.append(group.cloneNode(true));
-
-    strip.classList.add("is-marquee");
-    strip.replaceChildren(track);
-
-    const loop = gsap.to(track, { xPercent: -25, duration: 14, ease: "none", repeat: -1 });
-    loop.totalTime(loop.duration() * 100); /* room to run backwards */
-
-    ScrollTrigger.create({
-      start: 0,
-      end: "max",
-      onUpdate: (self) => {
-        const boost = gsap.utils.clamp(-6, 6, self.getVelocity() / 250);
-        gsap.to(loop, { timeScale: self.direction * (1 + Math.abs(boost)), duration: 0.2, overwrite: true });
-        gsap.to(loop, { timeScale: self.direction, duration: 1, delay: 0.2 });
-      },
-    });
-
-    return () => {
-      strip.classList.remove("is-marquee");
-      strip.replaceChildren(...original);
-    };
   }
 
   /* Shared: headings rise out of a mask ------------------------------------ */

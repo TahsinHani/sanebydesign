@@ -22,8 +22,17 @@
   transition: translate 0.45s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-.has-motion .site-header.is-hidden:not(:focus-within) {
+.has-motion .site-header.is-hidden:not(:focus-within, .is-open) {
   translate: 0 -100%;
+}
+
+/* Phones: the header already spans the window, and the clipping above would
+   cut off the drop-down menu */
+@media (max-width: 767.98px) {
+  .has-motion .site-header {
+    box-shadow: none;
+    clip-path: none;
+  }
 }
 
 /* Reading progress --------------------------------------------------------- */
@@ -37,32 +46,6 @@
   transform: scaleX(0);
   transform-origin: left;
   pointer-events: none;
-}
-
-/* Ribbon becomes a scroll-reactive marquee --------------------------------- */
-
-.ribbon.is-marquee {
-  display: block;
-  overflow: hidden;
-  padding-inline: 0;
-  white-space: nowrap;
-}
-
-.ribbon__track {
-  display: flex;
-  width: max-content;
-}
-
-.ribbon__group {
-  display: flex;
-  flex: none;
-  align-items: center;
-  gap: 40px;
-  padding-right: 40px;
-}
-
-.ribbon.is-marquee .ribbon__star {
-  display: inline;
 }
 
 /* Contact: the 4px top rules draw themselves in ---------------------------- */

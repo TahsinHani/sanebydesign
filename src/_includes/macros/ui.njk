@@ -39,14 +39,13 @@
 
 {# Collection card (see _data/categories.json) ---------------------------- #}
 {% macro collectionCard(item) -%}
-<a class="collection-card bg-{{ item.color }}" href="{{ item.href }}">
+<div class="collection-card bg-{{ item.color }}">
   <span class="collection-card__number">{{ item.number }}</span>
   <span class="collection-card__body">
     <span class="collection-card__title">{{ item.title }}</span>
     <span>{{ item.text }}</span>
-    <span class="collection-card__cta">{{ item.cta }}</span>
   </span>
-</a>
+</div>
 {%- endmacro %}
 
 

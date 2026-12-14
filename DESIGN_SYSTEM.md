@@ -18,7 +18,7 @@ kickers, thick ink borders and hard offset shadows on a soft paper background.
 | `--color-paper` | `#F5F3F8` | Page background, testimonial bg |
 | `--color-white` | `#FFFFFF` | White bands, polaroid frames, button text |
 | `--color-on-dark-soft` | `#C9C5E6` | Lead text on dark band |
-| `--color-sun` | `#F6BD3F` | Hero tag, CTA card, sun button, ribbon star, sun eyebrow |
+| `--color-sun` | `#F6BD3F` | Hero tag, CTA card, sun button, sun eyebrow |
 | `--color-periwinkle` | `#C9D2F7` | Swatch |
 | `--color-blush` | `#F4C2B8` | Swatch |
 | `--tape-sun` | `rgba(246,189,63,.85)` | Default masking tape |
@@ -34,22 +34,27 @@ No dark-mode / `prefers-color-scheme` handling exists.
 
 | Token | Font | Role |
 | --- | --- | --- |
-| `--font-display` | Bricolage Grotesque (variable 200–800) | h1–h3, brand, card titles, ribbon, testimonial |
+| `--font-display` | Bricolage Grotesque (variable 200–800) | h1–h3, brand, card titles, testimonial |
 | `--font-body` | Urbanist (variable 100–900) | Body text, buttons |
 | `--font-hand` | Satisfy (400 only) | Eyebrows, captions, hero tag, taglines |
 
 `--font-hand-weight: 400` — Satisfy must never be bolded. All `font-display: swap`.
 
-| Class | Size | Weight / leading / tracking |
+Sizes shrink with the screen; the upper value of each `clamp()` is the desktop size. Shared steps in
+`:root`: `--text-body` (16→18px), `--text-btn` (16→17.6px), `--text-caption` (1.05→1.25rem, captions and
+painting titles), `--text-title` (1.25→1.5rem, brand, feature titles, quote), `--text-kicker`
+(1.4→1.75rem, eyebrow and hero tag). One-off sizes use a local `clamp()`.
+
+| Class | Size (phone → desktop) | Weight / leading / tracking |
 | --- | --- | --- |
-| body | 1.125rem (18px) | 400 / 1.6 |
-| `.heading-1` | `clamp(2.6rem, 8.2vw, 5.25rem)` (84px) | 800 / 1.02 / -0.03em, balanced |
-| `.heading-2` | `clamp(2rem, 5.1vw, 3.25rem)` (52px) | 800 / 1.05 / -0.025em |
-| `.heading-cta` | `clamp(2.2rem, 5.1vw, 3.25rem)` (52px), max 46rem | 800 / 1.02 / -0.03em, balanced |
-| `.eyebrow` | 1.75rem (`--plain`: 1.9rem, inherits color) | hand font, accent (`--sun`: sun) |
+| body | `--text-body` | 400 / 1.6 |
+| `.heading-1` | `clamp(2.25rem, 8.2vw, 5.25rem)` (84px) | 800 / 1.02 / -0.03em, balanced |
+| `.heading-2` | `clamp(1.75rem, 5.1vw, 3.25rem)` (52px) | 800 / 1.05 / -0.025em |
+| `.heading-cta` | `clamp(1.875rem, 5.1vw, 3.25rem)` (52px), max 46rem | 800 / 1.02 / -0.03em, balanced |
+| `.eyebrow` | `--text-kicker` (`--plain`: 1.5→1.9rem, inherits color) | hand font, accent (`--sun`: sun) |
 | `.lead` | body size, max 34rem | ink-soft; `--on-dark` max 32rem |
-| Painting titles (`.product-card__title`, `.polaroid__caption`, `.process__caption`) | 1.25rem (20px) | 600 display / hand font |
-| `.product-card__kicker` / `.ribbon` | 0.85rem / 1.05rem | uppercase, 0.08em tracking |
+| Painting titles (`.product-card__title`, `.polaroid__caption`, `.process__caption`) | `--text-caption` | 600 display / hand font |
+| `.product-card__kicker` | 0.85rem | uppercase, 0.08em tracking |
 
 ## Spacing & layout tokens
 
@@ -58,7 +63,7 @@ No dark-mode / `prefers-color-scheme` handling exists.
 | `--page-width` | 1920px (outer `.page` frame; bands stop here) |
 | `--content-width` | 1440px (`.container` = this + 2 × gutter) |
 | `--gutter` | `clamp(16px, 4vw, 48px)` |
-| `--section-space` | `120px` (every section except the hero) |
+| `--section-space` | `clamp(72px, 10vw, 120px)` (every section except the hero) |
 | `--stack-gap` | `clamp(32px, 3vw + 12px, 64px)` |
 
 Other component gaps are mostly fixed px (4–28px) or local `clamp()`s.
@@ -86,7 +91,7 @@ Other component gaps are mostly fixed px (4–28px) or local `clamp()`s.
 | `photoSlot(photo)` | `{src, alt, class?}`; lazy `<img>` in a frame |
 | `polaroid(caption, photo, rotate, tape, large, class)` | White frame + tape + handwritten caption; `.polaroid--lg` |
 | `sectionHead(eyebrow, title, wide)` | Eyebrow + `.heading-2`, max 40rem (`wide` 44rem) |
-| `collectionCard(item)` | Numbered colored card link, min-height clamp, hard shadow |
+| `collectionCard(item)` | Numbered colored card (not a link), min-height clamp, hard shadow |
 | `productCard(item)` | Photo (5/7 aspect, shown whole, white frame), optional masking tape, kicker, title, optional `text` |
 | `processStep(step)` | Photo + hand caption; `offset` pushes it down; optional rotate |
 | `feature(title)` | Column with top rule; body via `{% call %}` |
@@ -105,19 +110,21 @@ a macro call with another value produces a class with no style.
 - Lenis smooth scroll (`lerp` 0.09); touch devices keep native scrolling. In-page links glide and move focus.
 - Entrances use `power3/4.out`, about 0.9–1.2s, once on enter. Scrubbed motion: hero parallax, process cards,
   about photo and text, quote, CTA card.
-- Header hides on scroll down and returns on scroll up; accent progress bar on top; ribbon is a marquee
-  driven by scroll direction and speed.
+- Header hides on scroll down and returns on scroll up; accent progress bar on top
 - Latest work cards land one after another.
 - Fine pointers: cards tilt toward the cursor, buttons lean into it. Tape stays above photos.
 - Reduced motion or no JavaScript: a static page. Tilts are then plain CSS transforms.
-- Hover: plain links change to `--color-ink-soft`; buttons, brand and collection cards keep their colors.
+- Hover: plain links change to `--color-ink-soft`; buttons and brand keep their colors.
 - No custom `:focus` / `:focus-visible` styles (browser defaults apply).
 
 ## Responsive rules
 
 - Mostly intrinsic: `clamp()` for type/spacing/photo heights and `auto-fit` grids that drop columns.
-- **Only one media query:** `max-width: 640px` — ribbon stacks vertically and hides ✳ separators.
-- Header and nav use `flex-wrap` (no hamburger menu).
-- Hero gallery is always 2 columns; process strip is always 3 columns (photo heights shrink via clamp).
+- Breakpoints:
+  - `max-width: 767.98px`: the nav becomes a hamburger drop-down (`assets/js/menu.js`; without
+    JavaScript the links stay visible and wrap).
+  - `max-width: 519.98px`: the hero's main painting takes a full row; process steps stack in one column.
+- Otherwise the hero gallery is 2 columns and the process strip 3.
+- `main { overflow-x: clip }` keeps tilted cards from widening the page.
 - `body { overflow-x: hidden }` guards against tilt overflow.
 - Wide screens: content capped at 1440px, bands at 1920px.

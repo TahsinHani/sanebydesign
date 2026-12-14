@@ -45,7 +45,6 @@ Not using GitHub? Run `npm run build` and upload the contents of `_site/` to any
 │   │   ├── categories.json       "What I make" cards
 │   │   ├── works.json            "Latest work" product cards
 │   │   ├── process.json          Photos in the "Little scenes" band
-│   │   └── ribbon.json           Words in the dark strip under the hero
 │   ├── _includes/
 │   │   ├── layouts/base.njk      <html>/<head>, wraps every page with header + footer
 │   │   ├── partials/             header.njk, footer.njk

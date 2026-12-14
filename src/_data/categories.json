@@ -3,24 +3,18 @@
     "number": "01",
     "title": "Paintings",
     "text": "Original little worlds in colour, from quiet pine forests to moonlit water. Each painting is its own one-off.",
-    "cta": "Browse paintings",
-    "href": "#work",
     "color": "periwinkle"
   },
   {
     "number": "02",
     "title": "Scrapbooks",
     "text": "Cut, layered and assembled by hand, with details chosen to make each page feel personal.",
-    "cta": "Browse scrapbooks",
-    "href": "#work",
     "color": "sun"
   },
   {
     "number": "03",
     "title": "Handpainted Bookmarks",
     "text": "Little hand-painted scenes to tuck between the pages, so your place is always a pretty one.",
-    "cta": "Explore the pieces",
-    "href": "#work",
     "color": "blush"
   }
 ]

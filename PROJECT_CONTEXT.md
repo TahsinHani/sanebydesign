@@ -22,7 +22,7 @@ handmade work. It acts as a "showcase" that points visitors to a separate, exter
 | Templating | Nunjucks (`templateFormats: ["njk"]`) |
 | Module type | ESM (`"type": "module"`, `eleventy.config.js` uses `export default`) |
 | Styling | One hand-written CSS file, custom properties, no preprocessor/framework |
-| JavaScript | Lenis + GSAP (ScrollTrigger, SplitText), self-hosted from npm; interactions in `assets/js/motion.js` |
+| JavaScript | Lenis + GSAP (ScrollTrigger, SplitText), self-hosted from npm; interactions in `assets/js/motion.js`, phone menu in `assets/js/menu.js` |
 | Fonts | Self-hosted woff2 (Latin subset): Bricolage Grotesque, Urbanist, Satisfy |
 | Hosting | GitHub Pages via GitHub Actions (`.github/workflows/deploy.yml`) |
 | Node | README requires 18+; workflow uses 24; local machine has v24.15.0 |
@@ -44,16 +44,16 @@ src/
     categories.json            3 "What I make" cards
     works.json                 10 "Latest work" product cards
     process.json               3 process steps (sketch → mess → piece)
-    ribbon.json                4 words for the dark ribbon strip
   _includes/
     layouts/base.njk
     partials/header.njk, footer.njk
-    sections/hero, ribbon, collections, work, portfolio, about, contact, cta (.njk)
+    sections/hero, collections, work, portfolio, about, contact, cta (.njk)
     macros/ui.njk              reusable components (see DESIGN_SYSTEM.md)
   assets/css/style.css         base styles
   assets/css/motion.css        styles for the interactions
   assets/js/motion.js          scroll-driven interactions
-  assets/images/               11 artwork photos
+  assets/js/menu.js            phone hamburger menu (independent of motion.js)
+  assets/images/               artwork photos
   assets/fonts/                3 woff2 files + OFL.txt + LICENSE-Satisfy.txt
 _site/                         generated output (gitignored)
 ```
@@ -64,13 +64,12 @@ _site/                         generated output (gitignored)
 | --- | --- | --- | --- | --- |
 | – | Header | – | `site.nav` | Brand + tagline, nav |
 | 1 | Hero | `#top` | inline | Tag, H1, lead, CTA + text link; 3 taped polaroids |
-| 2 | Ribbon | – | `ribbon.json` | Dark strip, marquee when animated; `aria-hidden="true"` |
-| 3 | Collections | `#collections` | `categories.json` | 3 numbered colored cards |
-| 4 | Latest work | `#work` | `works.json` | 10 product cards on a white band |
-| 5 | Little scenes | `#portfolio` | `process.json` | Dark band; intro + button to `#work`; 3 photos |
-| 6 | About | `#about` | inline + `site.brand` | Large polaroid, story |
-| 7 | More from the studio | – | inline | 3 feature columns + quote card |
-| 8 | CTA | – | inline | Sun-yellow card with button |
+| 2 | Collections | `#collections` | `categories.json` | 3 numbered colored cards |
+| 3 | Latest work | `#work` | `works.json` | 10 product cards on a white band |
+| 4 | Little scenes | `#portfolio` | `process.json` | Dark band; intro + button to `#work`; 3 photos |
+| 5 | About | `#about` | inline + `site.brand` | Large polaroid, story |
+| 6 | More from the studio | – | inline | 3 feature columns + quote card |
+| 7 | CTA | – | inline | Sun-yellow card with button |
 | – | Footer | – | `site` | Copyright line with brand, in-page links |
 
 ## Interactions
@@ -83,7 +82,7 @@ _site/                         generated output (gitignored)
 
 ## Data flow
 
-`_data/*.json` → Eleventy global data (`site`, `categories`, `works`, `process`, `ribbon`) →
+`_data/*.json` → Eleventy global data (`site`, `categories`, `works`, `process`) →
 sections loop over arrays and render via `ui.*` macros. Adding/removing a JSON entry changes the page
 without markup edits. Each item's `photo` object needs `src` and `alt`.
 

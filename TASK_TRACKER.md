@@ -5,10 +5,12 @@ _Status as of audit on 2026-12-01 (re-verified the same day: working tree clean,
 
 ## Current status
 
-_As of 2026-12-12._ One page with final copy, real artwork and scroll-driven interactions. It builds cleanly.
+_As of 2026-12-13._ One page with final copy, real artwork and scroll-driven interactions. It builds cleanly.
 The changes since the last commit are not committed, and GitHub Pages status has not been checked.
 
 ## Next step
+
+- **Owner:** delete the unused `src/_data/ribbon.json` and `src/_includes/sections/ribbon.njk`.
 
 1. **Owner:** try the page on a real phone and laptop (checked so far only in headless Chrome).
 2. Commit and push, set repo Settings → Pages → Source to "GitHub Actions", and confirm
@@ -18,17 +20,22 @@ The changes since the last commit are not committed, and GitHub Pages status has
 
 - [x] Eleventy 3 project set up (ESM config, `src/` → `_site/`, port 8090)
 - [x] Original design export converted into Nunjucks layout, partials, sections and macros
-- [x] Content moved to JSON data files (`site`, `categories`, `works`, `process`, `ribbon`)
+- [x] Content moved to JSON data files (`site`, `categories`, `works`, `process`)
 - [x] Reusable component macros (`ui.njk`) — 8 components
 - [x] Single structured stylesheet with design tokens
 - [x] Self-hosted fonts with licences (switched to Satisfy + Urbanist from the original Caveat + DM Sans)
-- [x] Fluid responsive layout (1920 page frame / 1440 content, `clamp()`, auto-fit grids, ribbon mobile rule)
+- [x] Fluid responsive layout (1920 page frame / 1440 content, `clamp()`, auto-fit grids)
 - [x] Photo slot supports real images via `src`/`alt` in data
 - [x] Relative paths throughout for GitHub Pages sub-path hosting
 - [x] GitHub Actions Pages workflow written
 - [x] README with setup, deploy and customisation guide
 - [x] Scroll-driven interactions (Lenis + GSAP) made the main page; unused code and content removed (2026-12-12)
   short laptop, phone and reduced motion
+
+- [x] Phone layout: hamburger menu, type that shrinks with the screen, tighter spacing, larger hero and
+  process artwork on narrow phones, no sideways overflow (2026-12-13; checked in headless Chrome)
+
+- [x] Text ribbon under the hero removed; the hero now leads straight into the collections (2026-12-13)
 
 ## To do — content (needs owner input)
 
@@ -47,10 +54,9 @@ The changes since the last commit are not committed, and GitHub Pages status has
 - No favicon, Open Graph / social preview tags, or canonical URL in `base.njk`.
 - **Accessibility (audit 2026-12-01, not fixed):**
   - No custom `:focus-visible` styles and no skip-to-content link.
-  - Navs, card grids and process steps aren't lists; collection cards are whole-card links with no heading.
-  - Hero gallery (2 cols) and process (3 cols) don't collapse at 320px; `body { overflow-x: hidden }`.
+  - Navs, card grids and process steps aren't lists; collection card titles aren't headings.
+  - `body { overflow-x: hidden }` can hide layout overflow.
   - Satisfy used for meaningful text (process captions); small text at 0.85rem (kicker, process labels).
-- Ribbon is `aria-hidden`, so its text is hidden from screen readers (appears intentional — decorative).
 - Only defined rotation utilities work (`n5,n4,n3,n2,n1,3,4,6`); other values silently do nothing.
 
 ## Open questions for the owner
