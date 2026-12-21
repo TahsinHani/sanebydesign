@@ -279,6 +279,7 @@
   let index = -1;
   let busy = false;
   let pendingClose = false;
+  let pendingStep = 0; // an arrow pressed while a move was still running
   let opener = null;
   let motion = null; // the running timeline
 
@@ -304,7 +305,12 @@
     busy = false;
     if (pendingClose) {
       pendingClose = false;
+      pendingStep = 0;
       close();
+    } else if (pendingStep) {
+      const step = pendingStep;
+      pendingStep = 0;
+      go(step, shown, null, true);
     }
   };
 
@@ -368,6 +374,7 @@
     index = -1;
     busy = false;
     pendingClose = false;
+    pendingStep = 0;
   };
 
   async function close() {
@@ -407,7 +414,13 @@
      away as a paper sheet and brings the next one in. */
 
   async function go(step, from = shown, lifted = null, gentle = false) {
-    if (!dialog.open || busy || items.length < 2) return;
+    if (!dialog.open || items.length < 2) return;
+    /* Arrows pressed mid-move (or while it opens) aren't lost: the latest one
+       runs as soon as the current move ends */
+    if (busy) {
+      if (gentle && !pendingClose) pendingStep = step;
+      return;
+    }
     busy = true;
 
     const previous = items[index];
