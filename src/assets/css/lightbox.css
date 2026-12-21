@@ -1,0 +1,240 @@
+/* ==========================================================================
+   SanebyDesign — artwork lightbox (lightbox.js)
+   Everything here applies only to elements and classes the script adds.
+   ========================================================================== */
+
+/* Photos that open the lightbox ------------------------------------------- */
+
+.is-zoomable {
+  cursor: zoom-in;
+}
+
+.is-zoomable:focus-visible {
+  outline: 3px solid var(--color-accent);
+  outline-offset: 4px;
+}
+
+/* The page stays put behind the lightbox (the gutter keeps it from shifting) */
+.lightbox-open {
+  overflow: hidden;
+  scrollbar-gutter: stable;
+}
+
+/* Dialog ------------------------------------------------------------------ */
+
+/* 100vw so it also covers the scrollbar gutter kept while the page is locked */
+.lightbox {
+  position: fixed;
+  inset: 0 auto auto 0;
+  width: 100vw;
+  max-width: none;
+  height: 100%;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  border: 0;
+  background: transparent;
+  color: var(--color-paper);
+}
+
+/* The dialog takes focus while dragging; its buttons show their own focus */
+.lightbox:focus-visible {
+  outline: none;
+}
+
+.lightbox::backdrop {
+  background: transparent;
+}
+
+.lightbox [hidden] {
+  display: none !important;
+}
+
+.lightbox__backdrop {
+  position: absolute;
+  inset: 0;
+  background: var(--color-ink);
+}
+
+/* Sized to the window by the script */
+.lightbox__canvas {
+  position: fixed;
+  top: 0;
+  left: 0;
+  pointer-events: none;
+}
+
+/* The piece on show, placed by the script */
+.lightbox__frame {
+  position: fixed;
+  top: 0;
+  left: 0;
+  overflow: hidden;
+  pointer-events: none;
+  box-shadow: var(--shadow-photo-lg);
+  transform-origin: 50% 50%;
+}
+
+.lightbox__frame > img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Layout: count and close in the top corners, arrows in the bottom corner.
+   Between them the caption (from the left edge, under the count) and the
+   piece (ending at the column of the arrows) share a bottom edge, and the
+   pair is centred vertically. The top and bottom rows are the same height,
+   so the middle row is centred on the page. */
+.lightbox__ui {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  grid-template-rows: 32px minmax(0, 1fr) 32px;
+  grid-template-areas:
+    "count . close"
+    "area area ."
+    ". . nav";
+  gap: 16px 32px;
+  padding: 32px;
+}
+
+.lightbox__count {
+  grid-area: count;
+  align-self: center;
+}
+
+.lightbox__close {
+  grid-area: close;
+  justify-self: end;
+}
+
+.lightbox__nav {
+  grid-area: nav;
+}
+
+.lightbox__area {
+  grid-area: area;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 0;
+  min-height: 0;
+  touch-action: none; /* swipes anywhere here move between pieces */
+}
+
+.lightbox__group {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 32px;
+  width: 100%;
+}
+
+/* Sized by the script to the piece on show */
+.lightbox__stage {
+  flex-shrink: 0;
+  cursor: grab;
+}
+
+.lightbox__stage:active {
+  cursor: grabbing;
+}
+
+.lightbox__count {
+  color: var(--color-sun);
+  font-family: var(--font-hand);
+  font-weight: var(--font-hand-weight);
+  font-size: var(--text-caption);
+}
+
+.lightbox__caption {
+  display: flex;
+  flex-direction: column;
+  flex-shrink: 0;
+  gap: 4px;
+  width: min(22rem, 28vw);
+}
+
+.lightbox__kicker {
+  color: var(--color-on-dark-soft);
+  font-size: 0.85rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.lightbox__title {
+  font-weight: 800;
+  font-size: var(--text-title);
+  line-height: 1.15;
+}
+
+.lightbox__text {
+  color: var(--color-on-dark-soft);
+  line-height: 1.5;
+}
+
+.lightbox__nav {
+  display: flex;
+  flex-shrink: 0;
+  gap: 16px;
+}
+
+/* Round buttons */
+.lightbox__btn {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  border: 1.5px solid var(--color-paper);
+  border-radius: var(--radius-pill);
+  background: transparent;
+  color: var(--color-paper);
+  cursor: pointer;
+  transition: background-color 0.2s, color 0.2s, border-color 0.2s, scale 0.2s;
+}
+
+.lightbox__btn > svg {
+  width: 16px;
+  height: 16px;
+}
+
+.lightbox__btn:hover {
+  border-color: var(--color-sun);
+  background: var(--color-sun);
+  color: var(--color-ink);
+}
+
+.lightbox__btn:active {
+  scale: 0.92;
+}
+
+.lightbox__btn:focus-visible {
+  outline: 3px solid var(--color-sun);
+  outline-offset: 3px;
+}
+
+/* Phones and small tablets: the piece above its caption, the pair centred */
+@media (max-width: 767.98px) {
+  .lightbox__ui {
+    grid-template-areas:
+      "count . close"
+      "area area area"
+      ". . nav";
+    padding: 16px;
+  }
+
+  .lightbox__group {
+    flex-direction: column-reverse;
+    align-items: center;
+    gap: 16px;
+  }
+
+  .lightbox__caption {
+    width: 100%;
+  }
+}

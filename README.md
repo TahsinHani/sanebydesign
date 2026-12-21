@@ -5,6 +5,8 @@ A single-page site for showcasing handmade paintings, scrapbooks and other work.
 It is built with [Eleventy](https://www.11ty.dev/): the page is split into small Nunjucks templates
 and reusable components, then compiled to one static `index.html`. Lenis smooth scroll and GSAP
 ScrollTrigger add the scroll animations; visitors who prefer reduced motion see the page without them.
+Clicking any artwork photo opens it in a lightbox (Three.js, loaded only when needed). New pieces added to
+the JSON files join the lightbox automatically.
 
 ## Getting started
 
@@ -51,8 +53,9 @@ Not using GitHub? Run `npm run build` and upload the contents of `_site/` to any
 │   │   ├── sections/             One file per page section (hero, work, about, …)
 │   │   └── macros/ui.njk         Reusable components (see below)
 │   └── assets/
-│       ├── css/                  style.css (base) and motion.css (interactions)
+│       ├── css/                  style.css (base), motion.css (interactions), lightbox.css
 │       ├── js/motion.js          Scroll animations
+│       ├── js/lightbox.js        Artwork lightbox (+ lightbox-gl.js, its Three.js paper effect)
 │       ├── images/               Artwork photos
 │       └── fonts/                Self-hosted fonts: Bricolage Grotesque (headings), Urbanist (body),
 │                                 Satisfy (handwritten accents) + their licence files (keep with the fonts)

@@ -23,6 +23,7 @@ handmade work. It acts as a "showcase" that points visitors to a separate, exter
 | Module type | ESM (`"type": "module"`, `eleventy.config.js` uses `export default`) |
 | Styling | One hand-written CSS file, custom properties, no preprocessor/framework |
 | JavaScript | Lenis + GSAP (ScrollTrigger, SplitText), self-hosted from npm; interactions in `assets/js/motion.js`, phone menu in `assets/js/menu.js` |
+| Lightbox | `assets/js/lightbox.js` + Three.js (`three` ^0.188, self-hosted) in `assets/js/lightbox-gl.js`, an ES module imported on demand |
 | Fonts | Self-hosted woff2 (Latin subset): Bricolage Grotesque, Urbanist, Satisfy |
 | Hosting | GitHub Pages via GitHub Actions (`.github/workflows/deploy.yml`) |
 | Node | README requires 18+; workflow uses 24; local machine has v24.15.0 |
@@ -53,6 +54,9 @@ src/
   assets/css/motion.css        styles for the interactions
   assets/js/motion.js          scroll-driven interactions
   assets/js/menu.js            phone hamburger menu (independent of motion.js)
+  assets/js/lightbox.js        artwork lightbox (dialog, gallery, flight, drag/swipe)
+  assets/js/lightbox-gl.js     Three.js paper-sheet renderer for the lightbox (ES module)
+  assets/css/lightbox.css      lightbox styles
   assets/images/               artwork photos
   assets/fonts/                3 woff2 files + OFL.txt + LICENSE-Satisfy.txt
 _site/                         generated output (gitignored)
@@ -78,6 +82,14 @@ _site/                         generated output (gitignored)
   files from `node_modules` to `assets/vendor/` (no CDN).
 - The script hooks onto class names and section ids, so renaming them in a section can break it.
 - Content is visible without JavaScript; with `prefers-reduced-motion` nothing animates.
+- Lightbox (2026-12-21): `lightbox.js` finds the photos by class (`.hero .polaroid .photo`, `.product-card .photo`,
+  `.process__step .photo`, `.about__photo .photo`) and makes them buttons. It talks to `motion.js` only
+  through `lightbox:open` / `lightbox:close` events on `document` (Lenis stops and starts). Three.js
+  (`three.module.js` + `three.core.js`, about 430 KB gzipped, unminified since three 0.188 ships no minified
+  build) is fetched when the browser is idle or a photo is hovered, never on first paint. Without WebGL, GSAP,
+  or with reduced motion, it falls back to plain elements.
+- GSAP sets inline `rotate/translate: none` on elements it animates, so the paper sway in `motion.css` uses
+  `!important` on those two properties.
 - The earlier static page and the separate `motion.html` preview were merged into this one page (2026-12-12).
 
 ## Data flow

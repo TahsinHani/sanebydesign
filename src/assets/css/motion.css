@@ -48,6 +48,23 @@
   pointer-events: none;
 }
 
+/* Paper sway: pieces swing a little with the scroll speed (--sway, -1 to 1).
+   The small sideways shift keeps the top edge (the tape) roughly in place, so
+   each piece seems to hang from its tape. These properties add to the
+   transforms GSAP animates instead of replacing them. GSAP writes an inline
+   `rotate: none; translate: none` on elements it animates, hence !important;
+   its tweens on these pieces are all created while --sway is still 0. ----- */
+
+.has-motion :is(.polaroid, .process__step) {
+  --sway-turn: calc(var(--sway, 0) * var(--sway-dir, 1));
+  rotate: calc(var(--sway-turn) * 1.4deg) !important;
+  translate: calc(var(--sway-turn) * -1.7%) 0 !important;
+}
+
+.has-motion :is(.polaroid, .process__step):nth-child(even) {
+  --sway-dir: -1;
+}
+
 /* Contact: the 4px top rules draw themselves in ---------------------------- */
 
 .has-motion .feature {

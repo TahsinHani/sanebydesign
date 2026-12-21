@@ -37,6 +37,10 @@ The changes since the last commit are not committed, and GitHub Pages status has
 
 - [x] Text ribbon under the hero removed; the hero now leads straight into the collections (2026-12-13)
 
+- [x] Artwork lightbox with Three.js paper-bend flight, drag/swipe and keyboard;
+  paper sway with scroll speed (2026-12-21; checked in headless Chrome at 1440 and 390 wide, reduced
+  motion, no WebGL, no JS)
+
 ## To do — content (needs owner input)
 
 - [ ] Optional: contact email, social and portfolio links, if the owner wants them on the page

@@ -10,6 +10,11 @@ export default function (eleventyConfig) {
     "node_modules/lenis/dist/lenis.min.js": "assets/vendor/lenis.min.js",
     "node_modules/lenis/dist/lenis.css": "assets/vendor/lenis.css",
     "node_modules/lenis/LICENSE": "assets/vendor/LICENSE-lenis.txt",
+    // Three.js, for the lightbox; loaded only when the lightbox needs it.
+    // three.module.js imports three.core.js from the same folder.
+    "node_modules/three/build/three.module.js": "assets/vendor/three.module.js",
+    "node_modules/three/build/three.core.js": "assets/vendor/three.core.js",
+    "node_modules/three/LICENSE": "assets/vendor/LICENSE-three.txt",
   });
 
   // Dev server (`npm start`). 8080 is used by another local site.

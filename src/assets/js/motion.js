@@ -21,6 +21,8 @@
   const $ = (selector, scope = document) => scope.querySelector(selector);
   const $$ = (selector, scope = document) => gsap.utils.toArray(scope.querySelectorAll(selector));
 
+  let lenis = null;
+
   /* Photos with automatic height change the page length as they load */
   $$(".process img, .about img").forEach((img) => (img.loading = "eager"));
   const refresh = gsap.delayedCall(0.2, () => ScrollTrigger.refresh()).pause();
@@ -53,6 +55,7 @@
           about(),
           contact(),
           cta(),
+          sway(),
           pointer && hover(),
         ];
 
@@ -73,7 +76,7 @@
   /* ------------------------------------------------------------------------ */
 
   function smoothScroll() {
-    const lenis = new Lenis({ lerp: 0.09 });
+    lenis = new Lenis({ lerp: 0.09 });
     const tick = (time) => lenis.raf(time * 1000);
 
     lenis.on("scroll", ScrollTrigger.update);
@@ -99,10 +102,19 @@
     };
     document.addEventListener("click", onClick);
 
+    /* The page holds still while the lightbox (lightbox.js) is open */
+    const pause = () => lenis.stop();
+    const resume = () => lenis.start();
+    document.addEventListener("lightbox:open", pause);
+    document.addEventListener("lightbox:close", resume);
+
     return () => {
       document.removeEventListener("click", onClick);
+      document.removeEventListener("lightbox:open", pause);
+      document.removeEventListener("lightbox:close", resume);
       gsap.ticker.remove(tick);
       lenis.destroy();
+      lenis = null;
     };
   }
 
@@ -353,6 +365,25 @@
       stagger: 0.1,
       scrollTrigger: { trigger: card, start: "top 75%" },
     });
+  }
+
+  /* Paper pieces sway a little with the speed of the scroll, then settle --- */
+
+  function sway() {
+    gsap.set(root, { "--sway": 0 });
+    const toSway = gsap.quickTo(root, "--sway", { duration: 0.9, ease: "power3.out" });
+    const settle = gsap.delayedCall(0.15, () => toSway(0)).pause();
+
+    const off = lenis.on("scroll", ({ velocity }) => {
+      toSway(gsap.utils.clamp(-1, 1, velocity / 40));
+      settle.restart(true);
+    });
+
+    return () => {
+      off();
+      settle.kill();
+      gsap.set(root, { clearProps: "--sway" });
+    };
   }
 
   /* Pointer-only: cards tilt toward the cursor, buttons lean into it ------- */

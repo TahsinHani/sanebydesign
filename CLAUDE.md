@@ -22,7 +22,8 @@ npm run build    # writes _site/
 
 - Brand is **SanebyDesign**. Scope is one page for now. Hosting is GitHub Pages.
 - Fonts and colors are frozen until the owner's planned design system update.
-- Interactions live in `assets/js/motion.js` and `assets/css/motion.css`. The script hooks onto class names
+- Interactions live in `assets/js/motion.js` and `assets/css/motion.css`; the artwork lightbox in
+  `assets/js/lightbox.js`, `lightbox-gl.js` (Three.js) and `assets/css/lightbox.css`. The scripts hook onto class names
   and section ids, so check the animations after changing markup. Content must stay visible without
   JavaScript and with reduced motion.
 - **Preserve existing work.** Don't redesign, remove features, or restructure without being asked.

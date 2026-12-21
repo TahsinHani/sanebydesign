@@ -113,9 +113,21 @@ a macro call with another value produces a class with no style.
 - Header hides on scroll down and returns on scroll up; accent progress bar on top
 - Latest work cards land one after another.
 - Fine pointers: cards tilt toward the cursor, buttons lean into it. Tape stays above photos.
-- Reduced motion or no JavaScript: a static page. Tilts are then plain CSS transforms.
+- Paper sway: polaroids (hero, About) and process steps swing — not the latest-work grid, where it was too busy — up to 1.4° with Lenis scroll speed
+  (`--sway` on `<html>`, -1 to 1), neighbours in opposite directions, roughly pivoting on their tape.
+- Lightbox (`lightbox.js` / `lightbox-gl.js` / `lightbox.css`): every `.photo` in the hero polaroids, latest
+  work, process steps and About opens one gallery in a `<dialog>` on the ink backdrop. The piece flies out
+  of the page as a WebGL paper sheet (Three.js) that bows in flight and curls when dragged; arrows, keys and
+  swipe move between pieces; closing flies it back to its thumbnail. Captions reuse the card/polaroid text.
+  Layout: count/close in the top corners, arrows bottom-right; caption from the left edge, piece ending at
+  the arrows' column, bottom edges aligned and the pair centred vertically (phones: piece above caption,
+  centred); 32px padding (16px under 768px). Swipes work anywhere in the middle area.
+  Without WebGL the same moves run on plain elements.
+- Reduced motion or no JavaScript: a static page. Tilts are then plain CSS transforms. The lightbox still
+  works with reduced motion (no flight); without JavaScript photos are plain images.
 - Hover: plain links change to `--color-ink-soft`; buttons and brand keep their colors.
-- No custom `:focus` / `:focus-visible` styles (browser defaults apply).
+- No custom `:focus` / `:focus-visible` styles (browser defaults apply), except the lightbox: clickable
+  photos get a 3px accent outline, lightbox buttons a 3px sun outline.
 
 ## Responsive rules
 
