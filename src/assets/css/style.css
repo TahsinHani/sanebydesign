@@ -712,6 +712,11 @@ main {
 
 /* Portfolio / process ---------------------------------------------------- */
 
+/* More room inside the dark band, clear of its torn edges */
+.portfolio > .section {
+  padding-block: 120px;
+}
+
 .portfolio__intro {
   display: flex;
   flex-direction: column;

@@ -83,15 +83,17 @@
     gsap.ticker.add(tick);
     gsap.ticker.lagSmoothing(0);
 
-    /* In-page links: glide there, then move keyboard focus with them */
+    /* In-page links: glide there, then move keyboard focus with them.
+       "#top" (logo, Back to top) is the very top of the page, above the header. */
     const onClick = (event) => {
       const link = event.target.closest('a[href^="#"]');
-      const target = link && document.getElementById(link.hash.slice(1));
+      const toTop = link && link.hash === "#top";
+      const target = link && (toTop ? document.body : document.getElementById(link.hash.slice(1)));
       if (!target || event.defaultPrevented || event.button || event.metaKey || event.ctrlKey || event.shiftKey) return;
 
       event.preventDefault();
       history.pushState(null, "", link.hash);
-      lenis.scrollTo(scrollPositionOf(target), {
+      lenis.scrollTo(toTop ? 0 : scrollPositionOf(target), {
         duration: 1.4,
         onComplete: () => {
           target.setAttribute("tabindex", "-1");

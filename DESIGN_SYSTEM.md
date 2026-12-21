@@ -64,7 +64,7 @@ painting titles), `--text-title` (1.25→1.5rem, brand, feature titles, quote), 
 | `--page-width` | 1920px (outer `.page` frame; bands stop here) |
 | `--content-width` | 1440px (`.container` = this + 2 × gutter) |
 | `--gutter` | `clamp(16px, 4vw, 48px)` |
-| `--section-space` | `80px` top and bottom of every section except the hero; sections touch (0 gap). The hero has 40px at the bottom, so 120px separates it from the next section; the CTA (inside the footer) has 48px at the bottom, above the footer's torn paper strip |
+| `--section-space` | `80px` top and bottom of every section except the hero; sections touch (0 gap). The hero has 40px at the bottom, so 120px separates it from the next section; the dark "Little scenes" band has 120px; the CTA (inside the footer) has 48px at the bottom, above the footer's torn paper strip |
 | `--stack-gap` | `clamp(32px, 3vw + 12px, 64px)` |
 
 Other component gaps are mostly fixed px (4–28px) or local `clamp()`s.

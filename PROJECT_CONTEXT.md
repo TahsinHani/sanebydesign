@@ -67,7 +67,7 @@ _site/                         generated output (gitignored)
 | # | Section | Anchor | Data source | Content |
 | --- | --- | --- | --- | --- |
 | – | Header | – | `site.nav` | Brand + tagline, nav |
-| 1 | Hero | `#top` | inline | Tag, H1, lead, CTA + text link; 3 taped polaroids |
+| 1 | Hero | – (`#top` links go to the page top, not to an element) | inline | Tag, H1, lead, CTA + text link; 3 taped polaroids |
 | 2 | Collections | `#collections` | `categories.json` | 3 numbered colored cards |
 | 3 | Latest work | `#work` | `works.json` | 10 product cards on a white band |
 | 4 | Little scenes | `#portfolio` | `process.json` | Dark band, torn paper edges top and bottom (`paperTear`); intro + button to `#work`; 3 photos |
