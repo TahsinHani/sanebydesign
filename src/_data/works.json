@@ -1,10 +1,17 @@
 [
   {
     "kicker": "Painting · Original",
-    "title": "Moonlit Pier",
-    "text": "A wooden pier reaches onto a lake beneath a full moon and starry sky.",
-    "tape": { "class": "tape--center tape--paper", "rotate": "6" },
-    "photo": { "src": "assets/images/moonlit-pier.jpg", "alt": "A hand holding a canvas painting of a wooden pier on a lake under a full moon and a starry sky" }
+    "title": "Forest River",
+    "text": "A river winds through dark pine trees below a grey mountain.",
+    "tape": { "class": "tape--center tape--paper", "rotate": "n5" },
+    "photo": { "src": "assets/images/forest-river.jpg", "alt": "A hand holding a canvas painting of a river winding through dark pine trees below a grey mountain" }
+  },
+  {
+    "kicker": "Painting · Original",
+    "title": "Leaf Sprigs",
+    "text": "Black leaf sprigs over rust, mustard and red shapes on raw canvas.",
+    "tape": { "class": "tape--center tape--paper", "rotate": "3" },
+    "photo": { "src": "assets/images/abstract-leaf-sprigs.jpg", "alt": "A hand holding a canvas painting of black leaf sprigs over rust, mustard and red abstract shapes with dotted patterns" }
   },
   {
     "kicker": "Handpainted Bookmark · Original",
@@ -15,10 +22,10 @@
   },
   {
     "kicker": "Painting · Original",
-    "title": "Banyan at Sunset",
-    "text": "A banyan tree stands dark against a red and orange evening.",
-    "tape": { "class": "tape--center tape--paper", "rotate": "n5" },
-    "photo": { "src": "assets/images/banyan-sunset.jpg", "alt": "A hand holding a canvas painting of a banyan tree silhouetted against a red and orange sunset over water and hills" }
+    "title": "Losing Game",
+    "text": "A heart held over a lighter flame, with a hand-lettered lyric.",
+    "tape": { "class": "tape--center tape--paper", "rotate": "4" },
+    "photo": { "src": "assets/images/losing-game.jpg", "alt": "A hand holding a painting of one hand dangling a heart over a lighter flame, with the words All I know, loving you is a losing game" }
   },
   {
     "kicker": "Painting · Original",
@@ -35,25 +42,32 @@
     "photo": { "src": "assets/images/dandelions.jpg", "alt": "A hand holding a black ink drawing of two dandelions with seeds blowing away" }
   },
   {
+    "kicker": "Painting · Original",
+    "title": "Mountain Sunset",
+    "text": "A sunset sits behind dark hills and reflects across orange water.",
+    "tape": { "class": "tape--center tape--paper", "rotate": "n4" },
+    "photo": { "src": "assets/images/mountain-sunset.jpg", "alt": "A hand holding a canvas painting of a sunset behind black hills reflected in orange water" }
+  },
+  {
+    "kicker": "Painting · Original",
+    "title": "Leaf Lines",
+    "text": "Outlined leaves drawn over mustard, rust and green shapes.",
+    "tape": { "class": "tape--center tape--paper", "rotate": "n4" },
+    "photo": { "src": "assets/images/abstract-leaf-lines.jpg", "alt": "A hand holding a square canvas painting of black outlined leaves over mustard, rust and green abstract shapes" }
+  },
+  {
+    "kicker": "Painting · Original",
+    "title": "Moonlit Pier",
+    "text": "A wooden pier reaches onto a lake beneath a full moon and starry sky.",
+    "tape": { "class": "tape--center tape--paper", "rotate": "6" },
+    "photo": { "src": "assets/images/moonlit-pier.jpg", "alt": "A hand holding a canvas painting of a wooden pier on a lake under a full moon and a starry sky" }
+  },
+  {
     "kicker": "Handpainted Bookmark · Original",
     "title": "Good Days",
     "text": "Hand-drawn mandalas frame a hopeful line, finished with a tassel and charm.",
     "tape": { "class": "tape--center tape--paper", "rotate": "n5" },
     "photo": { "src": "assets/images/good-days-bookmark.jpg", "alt": "A hand holding a bookmark with black mandala patterns, a rust tassel and the words Good days will roll in" }
-  },
-  {
-    "kicker": "Painting · Original",
-    "title": "Forest River",
-    "text": "A river winds through dark pine trees below a grey mountain.",
-    "tape": { "class": "tape--center tape--paper", "rotate": "n5" },
-    "photo": { "src": "assets/images/forest-river.jpg", "alt": "A hand holding a canvas painting of a river winding through dark pine trees below a grey mountain" }
-  },
-  {
-    "kicker": "Painting · Original",
-    "title": "Losing Game",
-    "text": "A heart held over a lighter flame, with a hand-lettered lyric.",
-    "tape": { "class": "tape--center tape--paper", "rotate": "4" },
-    "photo": { "src": "assets/images/losing-game.jpg", "alt": "A hand holding a painting of one hand dangling a heart over a lighter flame, with the words All I know, loving you is a losing game" }
   },
   {
     "kicker": "Painting · Original",
@@ -64,9 +78,9 @@
   },
   {
     "kicker": "Painting · Original",
-    "title": "Mountain Sunset",
-    "text": "A sunset sits behind dark hills and reflects across orange water.",
-    "tape": { "class": "tape--center tape--paper", "rotate": "n4" },
-    "photo": { "src": "assets/images/mountain-sunset.jpg", "alt": "A hand holding a canvas painting of a sunset behind black hills reflected in orange water" }
+    "title": "Banyan at Sunset",
+    "text": "A banyan tree stands dark against a red and orange evening.",
+    "tape": { "class": "tape--center tape--paper", "rotate": "n5" },
+    "photo": { "src": "assets/images/banyan-sunset.jpg", "alt": "A hand holding a canvas painting of a banyan tree silhouetted against a red and orange sunset over water and hills" }
   }
 ]

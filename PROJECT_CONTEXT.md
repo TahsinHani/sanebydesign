@@ -42,7 +42,7 @@ src/
   _data/                       content (Eleventy global data)
     site.json                  title, description, brand, tagline, nav
     categories.json            3 "What I make" cards
-    works.json                 10 "Latest work" product cards
+    works.json                 12 "Latest work" product cards
     process.json               3 process steps (sketch → mess → piece)
   _includes/
     layouts/base.njk
