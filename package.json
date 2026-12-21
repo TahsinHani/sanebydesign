@@ -4,6 +4,9 @@
   "private": true,
   "type": "module",
   "description": "Landing page for a handmade art studio.",
+  "engines": {
+    "node": ">=18"
+  },
   "scripts": {
     "start": "eleventy --serve",
     "build": "eleventy"

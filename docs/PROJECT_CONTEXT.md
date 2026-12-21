@@ -58,8 +58,10 @@ src/
   assets/js/lightbox-gl.js     Three.js paper-sheet renderer for the lightbox (ES module)
   assets/css/lightbox.css      lightbox styles
   assets/images/               artwork photos
+  assets/icons/                favicon.png, apple-touch-icon.png
   assets/fonts/                3 woff2 files + OFL.txt + LICENSE-Satisfy.txt
 _site/                         generated output (gitignored)
+docs/                          PROJECT_CONTEXT.md, DESIGN_SYSTEM.md, TASK_TRACKER.md
 ```
 
 ## Page sections (in render order)

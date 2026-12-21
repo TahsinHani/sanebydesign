@@ -46,7 +46,7 @@ Not using GitHub? Run `npm run build` and upload the contents of `_site/` to any
 │   │   ├── site.json             Name, title, description, nav, social links (footer)
 │   │   ├── categories.json       "What I make" cards
 │   │   ├── works.json            "Latest work" product cards
-│   │   ├── process.json          Photos in the "Little scenes" band
+│   │   └── process.json          Photos in the "Little scenes" band
 │   ├── _includes/
 │   │   ├── layouts/base.njk      <html>/<head>, wraps every page with header + footer
 │   │   ├── partials/             header.njk, footer.njk
@@ -55,10 +55,13 @@ Not using GitHub? Run `npm run build` and upload the contents of `_site/` to any
 │   └── assets/
 │       ├── css/                  style.css (base), motion.css (interactions), lightbox.css
 │       ├── js/motion.js          Scroll animations
+│       ├── js/menu.js            Phone menu
 │       ├── js/lightbox.js        Artwork lightbox (+ lightbox-gl.js, its Three.js paper effect)
 │       ├── images/               Artwork photos
+│       ├── icons/                Favicon and Apple touch icon
 │       └── fonts/                Self-hosted fonts: Bricolage Grotesque (headings), Urbanist (body),
 │                                 Satisfy (handwritten accents) + their licence files (keep with the fonts)
+├── docs/                         Project notes: context, design system, task tracker
 ├── .github/workflows/deploy.yml  Builds and publishes to GitHub Pages
 ├── eleventy.config.js
 └── package.json

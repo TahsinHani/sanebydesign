@@ -10,8 +10,6 @@ The changes since the last commit are not committed, and GitHub Pages status has
 
 ## Next step
 
-- **Owner:** delete the unused `src/_data/ribbon.json` and `src/_includes/sections/ribbon.njk`.
-
 1. **Owner:** try the page on a real phone and laptop (checked so far only in headless Chrome).
 2. Commit and push, set repo Settings → Pages → Source to "GitHub Actions", and confirm
    <https://tahsinhani.github.io/sanebydesign/> loads.
@@ -37,6 +35,9 @@ The changes since the last commit are not committed, and GitHub Pages status has
 
 - [x] Text ribbon under the hero removed; the hero now leads straight into the collections (2026-12-13)
 
+- [x] Repo tidied: internal docs moved to `docs/`, favicons to `assets/icons/`, unused ribbon files deleted,
+  `.editorconfig` and `.gitattributes` (LF line endings) added (2026-12-22)
+
 - [x] Artwork lightbox with Three.js paper-bend flight, drag/swipe and keyboard;
   paper sway with scroll speed (2026-12-21; checked in headless Chrome at 1440 and 390 wide, reduced
   motion, no WebGL, no JS)
@@ -55,7 +56,7 @@ The changes since the last commit are not committed, and GitHub Pages status has
 
 ## Known issues / gaps (observed, not fixed)
 
-- No favicon, Open Graph / social preview tags, or canonical URL in `base.njk`.
+- No Open Graph / social preview tags or canonical URL in `base.njk`.
 - **Accessibility (audit 2026-12-01, not fixed):**
   - No custom `:focus-visible` styles and no skip-to-content link.
   - Navs, card grids and process steps aren't lists; collection card titles aren't headings.

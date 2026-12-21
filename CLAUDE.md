@@ -5,9 +5,9 @@ Built with Eleventy 3 + Nunjucks; output is one `index.html` with scroll-driven 
 
 Detailed docs — read the relevant one before working:
 
-- [PROJECT_CONTEXT.md](PROJECT_CONTEXT.md) — stack, structure, data flow, decisions
-- [DESIGN_SYSTEM.md](DESIGN_SYSTEM.md) — tokens, type, color, spacing, components, responsive rules
-- [TASK_TRACKER.md](TASK_TRACKER.md) — current status, next step, open tasks, known issues
+- [docs/PROJECT_CONTEXT.md](docs/PROJECT_CONTEXT.md) — stack, structure, data flow, decisions
+- [docs/DESIGN_SYSTEM.md](docs/DESIGN_SYSTEM.md) — tokens, type, color, spacing, components, responsive rules
+- [docs/TASK_TRACKER.md](docs/TASK_TRACKER.md) — current status, next step, open tasks, known issues
 - [README.md](README.md) — user-facing setup / customisation guide
 
 ## Commands
