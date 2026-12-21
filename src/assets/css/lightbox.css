@@ -74,6 +74,7 @@
   pointer-events: none;
   box-shadow: var(--shadow-photo-lg);
   transform-origin: 50% 50%;
+  will-change: transform, opacity; /* own GPU layer, so slides stay smooth */
 }
 
 .lightbox__frame > img {
@@ -154,13 +155,12 @@
   display: flex;
   flex-direction: column;
   flex-shrink: 0;
-  gap: 4px;
   width: min(22rem, 28vw);
 }
 
 .lightbox__kicker {
   color: var(--color-on-dark-soft);
-  font-size: 0.85rem;
+  font-size: 0.75rem; /* 12px */
   font-weight: 700;
   letter-spacing: 0.08em;
   text-transform: uppercase;
@@ -175,6 +175,15 @@
 .lightbox__text {
   color: var(--color-on-dark-soft);
   line-height: 1.5;
+}
+
+/* Spacing: kicker → title 16px, title → text 8px (only between parts on show) */
+.lightbox__kicker:not([hidden]) + .lightbox__title {
+  margin-top: 16px;
+}
+
+.lightbox__title:not([hidden]) + .lightbox__text {
+  margin-top: 8px;
 }
 
 .lightbox__nav {
@@ -216,6 +225,13 @@
 .lightbox__btn:focus-visible {
   outline: 3px solid var(--color-sun);
   outline-offset: 3px;
+}
+
+/* Big screens: more breathing room around everything */
+@media (min-width: 1440px) {
+  .lightbox__ui {
+    padding: 64px;
+  }
 }
 
 /* Phones and small tablets: the piece above its caption, the pair centred */

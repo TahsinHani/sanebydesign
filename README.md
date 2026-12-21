@@ -43,7 +43,7 @@ Not using GitHub? Run `npm run build` and upload the contents of `_site/` to any
 ├── src/
 │   ├── index.njk                 The page: lists its sections in order
 │   ├── _data/                    Content, edited as JSON
-│   │   ├── site.json             Name, title, description, nav
+│   │   ├── site.json             Name, title, description, nav, social links (footer)
 │   │   ├── categories.json       "What I make" cards
 │   │   ├── works.json            "Latest work" product cards
 │   │   ├── process.json          Photos in the "Little scenes" band
@@ -76,6 +76,7 @@ Not using GitHub? Run `npm run build` and upload the contents of `_site/` to any
 | `collectionCard(item)` | Numbered category card |
 | `productCard(item)` | Photo, category label, title and short description |
 | `processStep(step)` | Photo + caption in the process strip |
+| `paperTear(edge, class)` | Torn paper edge at the top or bottom of a section |
 | `feature(title)` | Column with a heading; body goes inside `{% call %}…{% endcall %}` |
 
 Use them in any template after importing:

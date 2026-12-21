@@ -36,7 +36,11 @@
         text: text(card, ".product-card__text"),
       };
     } else {
-      item.caption = { title: text(frame, ".polaroid__caption") || text(step, ".process__caption") };
+      item.caption = {
+        kicker: item.photo.dataset.kicker || "",
+        title: text(frame, ".polaroid__caption") || text(step, ".process__caption"),
+        text: item.photo.dataset.text || "",
+      };
     }
     if (!item.caption.title) item.caption.text = item.img.alt;
   });
@@ -397,9 +401,12 @@
       .to(backdrop, { opacity: 0, duration: 0.7, ease: "power2.inOut" }, 0.2);
   }
 
-  /* Move between pieces ---------------------------------------------------- */
+  /* Move between pieces ----------------------------------------------------
+     The arrow buttons and keys glide (gentle = true): the sharp image drifts
+     a short way and fades out, then the next one glides in. A swipe throws the piece
+     away as a paper sheet and brings the next one in. */
 
-  async function go(step, from = shown, lifted = null) {
+  async function go(step, from = shown, lifted = null, gentle = false) {
     if (!dialog.open || busy || items.length < 2) return;
     busy = true;
 
@@ -426,6 +433,24 @@
       return;
     }
 
+    if (gentle) {
+      const shift = Math.min(window.innerWidth * 0.05, 72) * step;
+      const leaving = domSheet(frames[current], outgoing);
+      const arriving = domSheet(frames[1 - current], image);
+      const a = { ...from };
+      const b = { ...to, x: to.x + shift, alpha: 0 };
+      arriving.set(b);
+
+      motion = gsap
+        .timeline({ onComplete: () => (endMotion(image, to, "next"), done()) })
+        .to(a, { x: from.x - shift, alpha: 0, duration: 0.4, ease: "sine.in", onUpdate: () => leaving.set(a) }, 0)
+        .to(caption.children, { autoAlpha: 0, duration: 0.3, ease: "sine.out" }, 0)
+        .add(swapCaption, 0.4)
+        .to(b, { x: to.x, alpha: 1, duration: 0.8, ease: "power3.out", onUpdate: () => arriving.set(b) }, 0.4)
+        .fromTo(caption.children, { autoAlpha: 0, y: 8 }, { autoAlpha: 1, y: 0, duration: 0.7, ease: "power3.out", stagger: 0.05, immediateRender: false }, 0.45);
+      return;
+    }
+
     const throwX = window.innerWidth * 0.7 * step;
     if (!lifted) beginMotion();
     const out = lifted || sheet(outgoing);
@@ -441,7 +466,7 @@
       .to(caption.children, { autoAlpha: 0, y: -10, duration: 0.25, stagger: 0.04 }, 0)
       .add(swapCaption, 0.35)
       .add(fly(incoming, { ...to, x: to.x + throwX, rot: 10 * step, alpha: 0, curl: -0.85 * step }, to, { duration: 1.1, ease: "expo.out", bend: 0.14, curl: 0 }), 0.25)
-      .fromTo(caption.children, { autoAlpha: 0, y: 16 }, { autoAlpha: 1, y: 0, duration: 0.6, ease: "power3.out", stagger: 0.07 }, 0.45);
+      .fromTo(caption.children, { autoAlpha: 0, y: 16 }, { autoAlpha: 1, y: 0, duration: 0.6, ease: "power3.out", stagger: 0.07, immediateRender: false }, 0.45);
   }
 
   /* Drag / swipe ----------------------------------------------------------- */
@@ -525,14 +550,14 @@
   dialog.addEventListener("click", (event) => {
     const action = event.target.closest("[data-action]")?.dataset.action;
     if (action === "close") close();
-    else if (action === "prev") go(-1);
-    else if (action === "next") go(1);
+    else if (action === "prev") go(-1, shown, null, true);
+    else if (action === "next") go(1, shown, null, true);
     else if ([ui, backdrop].includes(event.target)) close();
   });
 
   dialog.addEventListener("keydown", (event) => {
-    if (event.key === "ArrowRight") go(1);
-    else if (event.key === "ArrowLeft") go(-1);
+    if (event.key === "ArrowRight") go(1, shown, null, true);
+    else if (event.key === "ArrowLeft") go(-1, shown, null, true);
   });
 
   /* Esc: animate out instead of vanishing */

@@ -77,7 +77,7 @@
 
   /* Type scale: shrinks with the screen; the upper value is the desktop size */
   --text-body: clamp(1rem, 0.946rem + 0.24vw, 1.125rem);
-  --text-btn: clamp(1rem, 0.957rem + 0.19vw, 1.1rem);
+  --text-btn: 1rem; /* 16px on every button */
   --text-caption: clamp(1.05rem, 0.964rem + 0.38vw, 1.25rem);
   --text-title: clamp(1.25rem, 1.143rem + 0.48vw, 1.5rem);
   --text-kicker: clamp(1.4rem, 1.25rem + 0.67vw, 1.75rem);
@@ -88,7 +88,8 @@
   --page-width: 1920px;
   --content-width: 1440px;
   --gutter: clamp(16px, 4vw, 48px);
-  --section-space: clamp(72px, 10vw, 120px); /* top and bottom of every section except the hero */
+  --paper-tear-height: max(48px, min(6.25vw, 120px)); /* torn paper edges (paperTear) */
+  --section-space: 80px; /* top and bottom of every section except the hero; sections touch, no gap */
   --stack-gap: clamp(32px, 3vw + 12px, 64px);
 
   /* Borders & shadows */
@@ -206,6 +207,7 @@ main {
 }
 
 .band--dark {
+  position: relative; /* holds its torn paper edges */
   background: var(--color-ink);
   color: var(--color-paper);
 }
@@ -220,6 +222,13 @@ main {
   line-height: 1.02;
   letter-spacing: -0.03em;
   text-wrap: balance;
+}
+
+/* Laptops: a slightly smaller headline (owner's request) */
+@media (min-width: 1024px) and (max-width: 1439.98px) {
+  .heading-1 {
+    font-size: 4.5rem; /* 72px */
+  }
 }
 
 .heading-2 {
@@ -251,7 +260,7 @@ main {
 }
 
 .eyebrow--plain {
-  font-size: clamp(1.5rem, 1.33rem + 0.76vw, 1.9rem);
+  font-size: 1.5rem;
   color: inherit;
 }
 
@@ -287,16 +296,11 @@ main {
   display: inline-flex;
   align-items: center;
   gap: 10px;
-  padding: 16px 30px;
+  padding: 12px 28px;
   border-radius: var(--radius-pill);
   font-size: var(--text-btn);
   font-weight: 700;
   text-decoration: none;
-}
-
-.btn--lg {
-  padding: 18px 36px;
-  font-size: clamp(1.05rem, 1.007rem + 0.19vw, 1.15rem);
 }
 
 .btn--accent,
@@ -418,7 +422,7 @@ main {
   align-items: center;
   justify-content: space-between;
   gap: 16px;
-  padding-block: 20px;
+  padding-block: 16px;
 }
 
 .brand,
@@ -455,9 +459,14 @@ main {
   display: flex;
   align-items: center;
   gap: 6px;
-  padding-block: 12px;
+  padding-block: 8px;
   font-weight: 500;
   text-decoration: none;
+}
+
+/* Same underline as the footer links, shown on hover */
+.site-nav__link:hover {
+  text-decoration: underline;
 }
 
 /* Menu button: only shown on phones, and only once menu.js can work it */
@@ -534,7 +543,7 @@ main {
 
 .hero {
   padding-top: clamp(32px, 4vw + 8px, 72px);
-  padding-bottom: clamp(64px, 6vw + 24px, 128px);
+  padding-bottom: 40px; /* + the next section's 80px top = 120px below the hero */
 }
 
 .hero__intro {
@@ -551,7 +560,7 @@ main {
   color: var(--color-ink);
   font-family: var(--font-hand);
   font-weight: var(--font-hand-weight);
-  font-size: var(--text-kicker);
+  font-size: 1.5rem; /* 24px */
   text-wrap: balance;
 }
 
@@ -616,9 +625,7 @@ main {
 .collection-card {
   display: flex;
   flex-direction: column;
-  justify-content: space-between;
-  gap: 24px;
-  min-height: clamp(240px, 10vw + 180px, 340px);
+  gap: 32px; /* number → title */
   padding: clamp(20px, 2vw + 4px, 36px);
   border: var(--border);
   border-radius: 20px;
@@ -629,20 +636,20 @@ main {
 .collection-card__number {
   font-family: var(--font-display);
   font-weight: 800;
-  font-size: clamp(2.5rem, 2.07rem + 1.9vw, 3.5rem);
+  font-size: 3rem; /* 48px */
   line-height: 1;
 }
 
 .collection-card__body {
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: 8px; /* title → text */
 }
 
 .collection-card__title {
   font-family: var(--font-display);
   font-weight: 800;
-  font-size: clamp(1.5rem, 1.33rem + 0.76vw, 1.9rem);
+  font-size: 1.5rem; /* 24px */
   line-height: 1.1;
 }
 
@@ -678,25 +685,27 @@ main {
 .product-card__meta {
   display: flex;
   flex-direction: column;
-  gap: 4px;
 }
 
 .product-card__kicker {
   color: var(--color-ink-soft);
-  font-size: 0.85rem;
+  font-size: 0.75rem; /* 12px */
   font-weight: 700;
   letter-spacing: 0.08em;
   text-transform: uppercase;
 }
 
 .product-card__title {
+  margin-top: 16px;
   font-weight: 600;
-  font-size: var(--text-caption);
+  font-size: 1.125rem; /* 18px */
   line-height: 1.2;
 }
 
 .product-card__text {
+  margin-top: 8px;
   color: var(--color-ink-soft);
+  font-size: 1rem; /* 16px */
   line-height: 1.5;
 }
 
@@ -831,17 +840,21 @@ main {
   color: var(--color-ink-soft);
   font-family: var(--font-hand);
   font-weight: var(--font-hand-weight);
-  font-size: clamp(1.15rem, 1.064rem + 0.38vw, 1.35rem);
+  font-size: 1.5rem; /* 24px */
 }
 
 /* Call to action --------------------------------------------------------- */
+
+.cta-section {
+  padding-bottom: calc(48px + var(--paper-tear-height) * 0.87); /* 48px from the card to the footer strip's torn edge */
+}
 
 .cta-card {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 24px;
-  padding: clamp(40px, 5vw + 4px, 96px) clamp(20px, 3vw, 64px);
+  gap: 8px;
+  padding: 48px;
   background: var(--color-sun);
   border: var(--border);
   border-radius: 28px;
@@ -849,7 +862,32 @@ main {
   text-align: center;
 }
 
+.cta-card .btn {
+  margin-top: 16px; /* 8px gap + 16px = 24px between heading and button */
+}
+
 /* Footer ----------------------------------------------------------------- */
+
+/* The landscape fills the footer (CTA card + footer line). The page above is
+   torn away along its top; the padding leaves room for the tear. */
+.site-footer {
+  position: relative;
+  padding-top: var(--tear-height);
+  background: url("../images/footer-landscape.jpg") center 55% / cover no-repeat;
+  --tear-height: clamp(88px, 9vw, 160px);
+}
+
+/* White paper strip under the footer line. Its torn edge sits above it, lowered
+   so the torn rim ends where the strip begins: 16px above and below the line. */
+.site-footer__base {
+  position: relative;
+  padding-block: 16px;
+  background: var(--color-white);
+}
+
+.site-footer__base .paper-tear {
+  bottom: calc(100% - var(--paper-tear-height) * 0.13);
+}
 
 .site-footer__inner {
   display: flex;
@@ -857,7 +895,6 @@ main {
   align-items: center;
   justify-content: space-between;
   gap: 16px 32px;
-  padding-block: 0 32px; /* the section above supplies the top space */
 }
 
 .site-footer__brand {
@@ -883,7 +920,9 @@ main {
   gap: 8px 28px;
 }
 
+/* 12px tap area that doesn't add to the bar's height */
 .site-footer__nav a {
+  margin-block: -12px;
   padding-block: 12px;
   font-weight: 500;
 }
@@ -893,6 +932,57 @@ main {
   font-weight: 400;
   color: var(--color-ink-soft);
   font-size: var(--text-body);
+}
+
+.site-footer__tear {
+  position: absolute;
+  inset: -1px 0 auto; /* -1px hides any hairline between the page and the tear */
+  width: 100%;
+  height: var(--tear-height); /* the drawing keeps its shape and is cropped at the sides */
+}
+
+/* Torn paper edge ----------------------------------------------------------
+   macros/ui.njk → paperTear; the filter is shared from layouts/base.njk */
+
+.svg-defs {
+  position: absolute;
+  width: 0;
+  height: 0;
+  overflow: hidden;
+}
+
+.paper-tear {
+  position: absolute;
+  left: 0;
+  width: 100%;
+  height: var(--paper-tear-height); /* the drawing keeps its shape and is cropped at the sides */
+  pointer-events: none;
+}
+
+.paper-tear--top {
+  top: -1px; /* -1px hides any hairline against the section it continues */
+}
+
+.paper-tear--bottom {
+  bottom: -1px;
+}
+
+/* Paper colour: white by default; --paper for sections on the page background */
+.paper-tear__paper {
+  fill: var(--tear-color, var(--color-white));
+}
+
+.paper-tear--paper {
+  --tear-color: var(--color-paper);
+}
+
+.paper-tear-light {
+  lighting-color: var(--color-white);
+}
+
+.paper-tear-shadow {
+  flood-color: var(--color-ink);
+  flood-opacity: 0.45;
 }
 
 

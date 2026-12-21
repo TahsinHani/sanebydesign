@@ -41,7 +41,7 @@ handmade work. It acts as a "showcase" that points visitors to a separate, exter
 src/
   index.njk                    page = ordered list of section includes
   _data/                       content (Eleventy global data)
-    site.json                  title, description, brand, tagline, nav
+    site.json                  title, description, brand, tagline, nav, social (footer links)
     categories.json            3 "What I make" cards
     works.json                 12 "Latest work" product cards
     process.json               3 process steps (sketch → mess → piece)
@@ -70,11 +70,11 @@ _site/                         generated output (gitignored)
 | 1 | Hero | `#top` | inline | Tag, H1, lead, CTA + text link; 3 taped polaroids |
 | 2 | Collections | `#collections` | `categories.json` | 3 numbered colored cards |
 | 3 | Latest work | `#work` | `works.json` | 10 product cards on a white band |
-| 4 | Little scenes | `#portfolio` | `process.json` | Dark band; intro + button to `#work`; 3 photos |
+| 4 | Little scenes | `#portfolio` | `process.json` | Dark band, torn paper edges top and bottom (`paperTear`); intro + button to `#work`; 3 photos |
 | 5 | About | `#about` | inline + `site.brand` | Large polaroid, story |
 | 6 | More from the studio | – | inline | 3 feature columns + quote card |
-| 7 | CTA | – | inline | Sun-yellow card with button |
-| – | Footer | – | `site` | Copyright line with brand, in-page links |
+| 7 | CTA | – | inline | Sun-yellow card with button; included by `footer.njk` (not `index.njk`) so it sits on the footer landscape |
+| – | Footer | – | `site` | Full-width landscape (`footer-landscape.jpg`) behind the CTA card; the white section above tears away onto it, and a white paper strip torn along its top carries the copyright line and Facebook / Instagram / Back to top (inline SVG; its filter adds the ragged fibres, embossed rim and shadow; colours from tokens via CSS) |
 
 ## Interactions
 

@@ -26,6 +26,36 @@
 </head>
 <body>
 
+  {#- Shared torn-paper filter (macros/ui.njk → paperTear): ragged fibres from
+      noise displacement, an embossed rim of lit paper grain, a soft shadow.
+      The paper takes the colour of the path it is applied to. #}
+  <svg class="svg-defs" aria-hidden="true" focusable="false">
+    <defs>
+        <filter id="paper-tear" filterUnits="userSpaceOnUse" x="-80" y="-100" width="2080" height="320" color-interpolation-filters="sRGB">
+          <feTurbulence type="fractalNoise" baseFrequency="0.022 0.06" numOctaves="4" seed="4" result="noise"/>
+          <feDisplacementMap in="SourceGraphic" in2="noise" scale="20" xChannelSelector="R" yChannelSelector="G" result="shape"/>
+          <feMorphology in="shape" operator="erode" radius="24" result="top"/>
+          <feComposite in="shape" in2="top" operator="out" result="rim"/>
+          <feGaussianBlur in="rim" stdDeviation="7" result="rim-soft"/>
+          <feTurbulence type="fractalNoise" baseFrequency="0.045" numOctaves="3" seed="9" result="grain"/>
+          <feDiffuseLighting class="paper-tear-light" in="grain" surfaceScale="1.8" result="relief">
+            <feDistantLight azimuth="225" elevation="60"/>
+          </feDiffuseLighting>
+          <feComposite in="relief" in2="rim-soft" operator="in" result="rim-relief"/>
+          <feBlend in="rim-relief" in2="shape" mode="multiply" result="paper-rim"/>
+          <feComposite in="paper-rim" in2="shape" operator="in" result="sheet"/>
+          <feGaussianBlur in="shape" stdDeviation="6" result="blur"/>
+          <feOffset in="blur" dy="10" result="drop"/>
+          <feFlood class="paper-tear-shadow" result="shadow-color"/>
+          <feComposite in="shadow-color" in2="drop" operator="in" result="shadow"/>
+          <feMerge>
+            <feMergeNode in="shadow"/>
+            <feMergeNode in="sheet"/>
+          </feMerge>
+        </filter>
+    </defs>
+  </svg>
+
   <div class="page">
     {% include "partials/header.njk" %}
 

@@ -9,5 +9,10 @@
     { "label": "Collections", "href": "#work" },
     { "label": "Showcase", "href": "#portfolio" },
     { "label": "About SanebyDesign", "href": "#about" }
+  ],
+
+  "social": [
+    { "label": "Facebook", "href": "https://www.facebook.com/share/1J7iEFHFap/" },
+    { "label": "Instagram", "href": "https://www.instagram.com/sane_bydesign" }
   ]
 }

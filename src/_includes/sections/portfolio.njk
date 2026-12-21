@@ -1,5 +1,6 @@
 {% import "macros/ui.njk" as ui %}
 <section id="portfolio" class="band--dark">
+  {{ ui.paperTear("top") }}
   <div class="container section split">
     <div class="portfolio__intro">
       <span class="eyebrow eyebrow--sun">the story behind each piece</span>
@@ -14,4 +15,5 @@
       {% endfor %}
     </div>
   </div>
+  {{ ui.paperTear("bottom", "paper-tear--paper") }}
 </section>

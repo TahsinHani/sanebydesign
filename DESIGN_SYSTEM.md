@@ -41,20 +41,21 @@ No dark-mode / `prefers-color-scheme` handling exists.
 `--font-hand-weight: 400` — Satisfy must never be bolded. All `font-display: swap`.
 
 Sizes shrink with the screen; the upper value of each `clamp()` is the desktop size. Shared steps in
-`:root`: `--text-body` (16→18px), `--text-btn` (16→17.6px), `--text-caption` (1.05→1.25rem, captions and
+`:root`: `--text-body` (16→18px), `--text-btn` (16px), `--text-caption` (1.05→1.25rem, captions and
 painting titles), `--text-title` (1.25→1.5rem, brand, feature titles, quote), `--text-kicker`
 (1.4→1.75rem, eyebrow and hero tag). One-off sizes use a local `clamp()`.
 
 | Class | Size (phone → desktop) | Weight / leading / tracking |
 | --- | --- | --- |
 | body | `--text-body` | 400 / 1.6 |
-| `.heading-1` | `clamp(2.25rem, 8.2vw, 5.25rem)` (84px) | 800 / 1.02 / -0.03em, balanced |
+| `.heading-1` | `clamp(2.25rem, 8.2vw, 5.25rem)` (84px); 72px on laptops 1024–1439px | 800 / 1.02 / -0.03em, balanced |
 | `.heading-2` | `clamp(1.75rem, 5.1vw, 3.25rem)` (52px) | 800 / 1.05 / -0.025em |
 | `.heading-cta` | `clamp(1.875rem, 5.1vw, 3.25rem)` (52px), max 46rem | 800 / 1.02 / -0.03em, balanced |
-| `.eyebrow` | `--text-kicker` (`--plain`: 1.5→1.9rem, inherits color) | hand font, accent (`--sun`: sun) |
+| `.eyebrow` | `--text-kicker` (`--plain`: 1.5rem (24px), inherits color) | hand font, accent (`--sun`: sun) |
 | `.lead` | body size, max 34rem | ink-soft; `--on-dark` max 32rem |
-| Painting titles (`.product-card__title`, `.polaroid__caption`, `.process__caption`) | `--text-caption` | 600 display / hand font |
-| `.product-card__kicker` | 0.85rem | uppercase, 0.08em tracking |
+| Painting captions (`.polaroid__caption`, `.process__caption`) | `--text-caption` | hand font |
+| `.product-card__title` | 1.125rem (18px) | 600 display |
+| `.product-card__kicker` | 0.75rem (12px) | uppercase, 0.08em tracking. Card text: kicker → 16px → title → 8px → text (16px) |
 
 ## Spacing & layout tokens
 
@@ -63,7 +64,7 @@ painting titles), `--text-title` (1.25→1.5rem, brand, feature titles, quote), 
 | `--page-width` | 1920px (outer `.page` frame; bands stop here) |
 | `--content-width` | 1440px (`.container` = this + 2 × gutter) |
 | `--gutter` | `clamp(16px, 4vw, 48px)` |
-| `--section-space` | `clamp(72px, 10vw, 120px)` (every section except the hero) |
+| `--section-space` | `80px` top and bottom of every section except the hero; sections touch (0 gap). The hero has 40px at the bottom, so 120px separates it from the next section; the CTA (inside the footer) has 48px at the bottom, above the footer's torn paper strip |
 | `--stack-gap` | `clamp(32px, 3vw + 12px, 64px)` |
 
 Other component gaps are mostly fixed px (4–28px) or local `clamp()`s.
@@ -88,15 +89,16 @@ Other component gaps are mostly fixed px (4–28px) or local `clamp()`s.
 
 | Macro | Notes |
 | --- | --- |
-| `photoSlot(photo)` | `{src, alt, class?}`; lazy `<img>` in a frame |
+| `photoSlot(photo)` | `{src, alt, class?, kicker?, text?}`; lazy `<img>` in a frame. `kicker`/`text` are shown only in the lightbox, for photos outside the cards |
 | `polaroid(caption, photo, rotate, tape, large, class)` | White frame + tape + handwritten caption; `.polaroid--lg` |
 | `sectionHead(eyebrow, title, wide)` | Eyebrow + `.heading-2`, max 40rem (`wide` 44rem) |
-| `collectionCard(item)` | Numbered colored card (not a link), min-height clamp, hard shadow |
+| `collectionCard(item)` | Numbered colored card (not a link), hard shadow; number 48px → 32px → title 24px → 8px → text, stacked from the top |
 | `productCard(item)` | Photo (5/7 aspect, shown whole, white frame), optional masking tape, kicker, title, optional `text` |
 | `processStep(step)` | Photo + hand caption; `offset` pushes it down; optional rotate |
+| `paperTear(edge, class)` | Torn paper edge (`"top"`: the section above tears down onto this one; `"bottom"`: the section below tears up). Parent needs `position: relative`. White paper; `paper-tear--paper` for the page background. Shared SVG filter in `base.njk` (ragged fibres, embossed rim, shadow); height `--paper-tear-height` (48–120px) |
 | `feature(title)` | Column with top rule; body via `{% call %}` |
 
-Buttons: `.btn` (pill, 16×30 padding, 700) + `--sm`, `--lg`, `--accent`, `--ink`, `--sun`, `--shadow`.
+Buttons: `.btn` (pill, 16px text, 12×28 padding on every button, 700) + `--accent`, `--ink`, `--sun`, `--shadow`.
 `.text-link`: bold underlined link, 12px block padding for tap target.
 Tape: `.tape` + `--center`, `--wide`, `--left`, `--right`, `--red`.
 
@@ -117,11 +119,11 @@ a macro call with another value produces a class with no style.
   (`--sway` on `<html>`, -1 to 1), neighbours in opposite directions, roughly pivoting on their tape.
 - Lightbox (`lightbox.js` / `lightbox-gl.js` / `lightbox.css`): every `.photo` in the hero polaroids, latest
   work, process steps and About opens one gallery in a `<dialog>` on the ink backdrop. The piece flies out
-  of the page as a WebGL paper sheet (Three.js) that bows in flight and curls when dragged; arrows, keys and
-  swipe move between pieces; closing flies it back to its thumbnail. Captions reuse the card/polaroid text.
+  of the page as a WebGL paper sheet (Three.js) that bows in flight and curls when dragged; arrow buttons and keys
+  glide to the next piece (short slide on the sharp image: the current one fades out, then the next fades in — never overlapping; ~1.2s), a swipe throws the piece away and brings the next in; closing flies it back to its thumbnail. Captions reuse the card/polaroid text.
   Layout: count/close in the top corners, arrows bottom-right; caption from the left edge, piece ending at
   the arrows' column, bottom edges aligned and the pair centred vertically (phones: piece above caption,
-  centred); 32px padding (16px under 768px). Swipes work anywhere in the middle area.
+  centred); padding 64px from 1440px wide, 32px below that, 16px under 768px. Swipes work anywhere in the middle area.
   Without WebGL the same moves run on plain elements.
 - Reduced motion or no JavaScript: a static page. Tilts are then plain CSS transforms. The lightbox still
   works with reduced motion (no flight); without JavaScript photos are plain images.

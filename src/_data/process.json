@@ -2,16 +2,16 @@
   {
     "caption": "A little world under the stars",
     "rotate": "n3",
-    "photo": { "src": "assets/images/starry-forest.jpg", "alt": "A hand holding a painting of pine trees under a blue and purple night sky full of stars, with the words Kiss me under the light of thousand stars" }
+    "photo": { "kicker": "Painting", "text": "Pine trees under a blue and purple night sky full of stars, with a hand-lettered line.", "src": "assets/images/starry-forest.jpg", "alt": "A hand holding a painting of pine trees under a blue and purple night sky full of stars, with the words Kiss me under the light of thousand stars" }
   },
   {
     "caption": "A jar full of butterflies",
     "offset": true,
-    "photo": { "src": "assets/images/butterfly-jar.jpg", "alt": "A hand holding a painting of blue butterflies flying out of a glass jar into a starry night sky above a field of flowers" }
+    "photo": { "kicker": "Painting", "text": "Blue butterflies fly out of a glass jar into a starry night sky above a field of flowers.", "src": "assets/images/butterfly-jar.jpg", "alt": "A hand holding a painting of blue butterflies flying out of a glass jar into a starry night sky above a field of flowers" }
   },
   {
     "caption": "Pines in the mist",
     "rotate": "3",
-    "photo": { "src": "assets/images/misty-pines.jpg", "alt": "A hand holding a painting of layered pine trees fading from black to blue to green mist" }
+    "photo": { "kicker": "Painting", "text": "Layered pine trees fade from black to blue to green mist.", "src": "assets/images/misty-pines.jpg", "alt": "A hand holding a painting of layered pine trees fading from black to blue to green mist" }
   }
 ]
