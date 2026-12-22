@@ -125,8 +125,8 @@ a macro call with another value produces a class with no style.
   Design (Figma "SanebyDesign", lightbox frame, 1920px, with the owner's later size changes): logo | count
   (current number in sun, Bricolage 16px) top left, close top right, prev (outlined) and next (sun disc) 32px
   round buttons (8px apart, 44px-high tap area) bottom right; caption = kicker (sun, 12px uppercase) → 24px → title
-  (Bricolage 64px, 40px on phones) → 4px → text (18px, white 80%) and, when the photo has a `reminder`, a
-  fading rule and the bulb + "A Little Reminder" note (16px); the piece has a 5px paper-80% inset edge and a
+  (Bricolage 64px) → 4px → text (18px, white 80%) and, when the photo has a `reminder`, a
+  fading rule and the bulb + "A Little Reminder" note (16px); phones: title 28px, text 16px, note 14px, edge 2px; the piece has a 5px paper-80% inset edge and a
   32px gold sparkle just outside its top right corner. Layout: caption from 160px and piece ending 199px from the right at 1920 (8.33vw /
   10.36vw from 1024px up), bottom edges aligned and the pair centred vertically (phones: piece above caption);
   padding 56px from 1440px wide, 32px below that, 16px under 768px (buttons 40px there). Swipes work anywhere in the middle area.
