@@ -34,12 +34,14 @@
         kicker: text(card, ".product-card__kicker"),
         title: text(card, ".product-card__title"),
         text: text(card, ".product-card__text"),
+        reminder: item.photo.dataset.reminder || "",
       };
     } else {
       item.caption = {
         kicker: item.photo.dataset.kicker || "",
         title: text(frame, ".polaroid__caption") || text(step, ".process__caption"),
         text: item.photo.dataset.text || "",
+        reminder: item.photo.dataset.reminder || "",
       };
     }
     if (!item.caption.title) item.caption.text = item.img.alt;
@@ -47,8 +49,15 @@
 
   /* Dialog ----------------------------------------------------------------- */
 
-  const icon = (path) =>
-    `<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false"><path d="${path}" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+  /* Decorative images and icons from the design (assets/images/lightbox) */
+  const asset = (name) => new URL(`../images/lightbox/${name}`, document.currentScript.src).href;
+  const RING = "M24 44C35 44 44 35 44 24C44 13 35 4 24 4C13 4 4 13 4 24C4 35 13 44 24 44Z";
+  const DISC = "M46 24C46 36.15 36.15 46 24 46C11.85 46 2 36.15 2 24C2 11.85 11.85 2 24 2C36.15 2 46 11.85 46 24Z";
+  const CHEVRON = "M26.52 31.06L19.48 24L26.52 16.94";
+  const icon = (ring, ...strokes) =>
+    `<svg viewBox="0 0 48 48" width="48" height="48" aria-hidden="true" focusable="false"><path class="lightbox__ring" d="${ring}"/>${strokes
+      .map((d) => `<path d="${d}" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>`)
+      .join("")}</svg>`;
 
   const dialog = document.createElement("dialog");
   dialog.className = "lightbox";
@@ -60,21 +69,28 @@
     <div class="lightbox__frame" hidden><img alt=""></div>
     <div class="lightbox__frame" hidden><img alt=""></div>
     <div class="lightbox__ui">
-      <p class="lightbox__count"></p>
-      <button class="lightbox__btn lightbox__close" type="button" data-action="close" aria-label="Close">${icon("M6 6l12 12M18 6L6 18")}</button>
+      <div class="lightbox__top">
+        <img class="lightbox__logo" src="${asset("logo.png")}" alt="" width="50" height="50">
+        <p class="lightbox__count"><span class="lightbox__current"></span>/${items.length}</p>
+      </div>
+      <button class="lightbox__btn lightbox__close" type="button" data-action="close" aria-label="Close">${icon(RING, "M18.34 29.66L29.66 18.34", "M29.66 29.66L18.34 18.34")}</button>
       <div class="lightbox__area">
         <div class="lightbox__group">
           <div class="lightbox__caption" aria-live="polite">
             <p class="lightbox__kicker"></p>
             <h2 class="lightbox__title" id="lightbox-title"></h2>
             <p class="lightbox__text"></p>
+            <div class="lightbox__note">
+              <span class="lightbox__bulb"><img src="${asset("bulb.png")}" alt="" width="32" height="32"></span>
+              <p><strong>A Little Reminder</strong> <span class="lightbox__reminder"></span></p>
+            </div>
           </div>
-          <div class="lightbox__stage"></div>
+          <div class="lightbox__stage"><img class="lightbox__sparkle" src="${asset("sparkle.svg")}" alt="" width="53" height="57"></div>
         </div>
       </div>
       <div class="lightbox__nav">
-        <button class="lightbox__btn" type="button" data-action="prev" aria-label="Previous piece">${icon("M15 5l-7 7 7 7")}</button>
-        <button class="lightbox__btn" type="button" data-action="next" aria-label="Next piece">${icon("M9 5l7 7-7 7")}</button>
+        <button class="lightbox__btn" type="button" data-action="prev" aria-label="Previous piece">${icon(RING, CHEVRON)}</button>
+        <button class="lightbox__btn lightbox__btn--next" type="button" data-action="next" aria-label="Next piece">${icon(DISC, "M21.48 31.06L28.52 24L21.48 16.94")}</button>
       </div>
     </div>`;
   document.body.append(dialog);
@@ -88,8 +104,9 @@
   const group = $(".lightbox__group");
   const stage = $(".lightbox__stage");
   const caption = $(".lightbox__caption");
-  const count = $(".lightbox__count");
-  const fields = { kicker: $(".lightbox__kicker"), title: $(".lightbox__title"), text: $(".lightbox__text") };
+  const place = $(".lightbox__current");
+  const note = $(".lightbox__note");
+  const fields = { kicker: $(".lightbox__kicker"), title: $(".lightbox__title"), text: $(".lightbox__text"), reminder: $(".lightbox__reminder") };
 
   if (items.length < 2) $(".lightbox__nav").hidden = true;
 
@@ -154,6 +171,9 @@
   const layout = (item, image, onScreen = item) => {
     fillCaption(item);
     const box = area.getBoundingClientRect();
+    const pad = getComputedStyle(area);
+    box.width -= parseFloat(pad.paddingLeft) + parseFloat(pad.paddingRight);
+    box.height -= parseFloat(pad.paddingTop) + parseFloat(pad.paddingBottom);
     const gap = parseFloat(getComputedStyle(group).rowGap) || 0;
     const stacked = getComputedStyle(group).flexDirection.startsWith("column");
     const [nw, nh] = naturalSize(image);
@@ -292,7 +312,8 @@
       element.textContent = item.caption[key] || "";
       element.hidden = !item.caption[key];
     });
-    count.textContent = `${items.indexOf(item) + 1} / ${items.length}`;
+    note.hidden = !item.caption.reminder;
+    place.textContent = items.indexOf(item) + 1;
   };
 
   const preloadNeighbours = () => {

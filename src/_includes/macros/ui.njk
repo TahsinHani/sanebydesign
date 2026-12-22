@@ -5,12 +5,14 @@
 
 
 {# Photo -----------------------------------------------------------------
-   photo: { src, alt, class?, kicker?, text? }
-   kicker and text are read only by the lightbox (cards show their own) #}
+   photo: { src, alt, class?, kicker?, text?, reminder? }
+   kicker and text are read only by the lightbox (cards show their own);
+   reminder is the lightbox's "A Little Reminder" note, shown when given #}
 {% macro photoSlot(photo) -%}
 <div class="photo{% if photo.class %} {{ photo.class }}{% endif %}"
   {%- if photo.kicker %} data-kicker="{{ photo.kicker }}"{% endif %}
-  {%- if photo.text %} data-text="{{ photo.text }}"{% endif %}>
+  {%- if photo.text %} data-text="{{ photo.text }}"{% endif %}
+  {%- if photo.reminder %} data-reminder="{{ photo.reminder }}"{% endif %}>
   <img src="{{ photo.src }}" alt="{{ photo.alt }}" loading="lazy">
 </div>
 {%- endmacro %}

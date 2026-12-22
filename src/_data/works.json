@@ -4,83 +4,83 @@
     "title": "Forest River",
     "text": "A river winds through dark pine trees below a grey mountain.",
     "tape": { "class": "tape--center tape--paper", "rotate": "n5" },
-    "photo": { "src": "assets/images/forest-river.jpg", "alt": "A hand holding a canvas painting of a river winding through dark pine trees below a grey mountain" }
+    "photo": { "src": "assets/images/forest-river.jpg", "alt": "A hand holding a canvas painting of a river winding through dark pine trees below a grey mountain", "reminder": "Keep flowing, even when the path winds" }
   },
   {
     "kicker": "Painting",
     "title": "Leaf Sprigs",
     "text": "Black leaf sprigs over rust, mustard and red shapes on raw canvas.",
     "tape": { "class": "tape--center tape--paper", "rotate": "3" },
-    "photo": { "src": "assets/images/abstract-leaf-sprigs.jpg", "alt": "A hand holding a canvas painting of black leaf sprigs over rust, mustard and red abstract shapes with dotted patterns" }
+    "photo": { "src": "assets/images/abstract-leaf-sprigs.jpg", "alt": "A hand holding a canvas painting of black leaf sprigs over rust, mustard and red abstract shapes with dotted patterns", "reminder": "Grow where you are, in your own colours" }
   },
   {
     "kicker": "Handpainted Bookmark",
     "title": "Miles to Go",
     "text": "A starry dusk sky with a hand-lettered line and a rust tassel.",
     "tape": { "class": "tape--center tape--paper", "rotate": "3" },
-    "photo": { "src": "assets/images/miles-to-go-bookmark.jpg", "alt": "A hand holding a painted bookmark with a starry blue and pink sky, a rust tassel and the words And miles to go before I sleep" }
+    "photo": { "src": "assets/images/miles-to-go-bookmark.jpg", "alt": "A hand holding a painted bookmark with a starry blue and pink sky, a rust tassel and the words And miles to go before I sleep", "reminder": "Keep going, You’re closer than you think" }
   },
   {
     "kicker": "Painting",
     "title": "Losing Game",
     "text": "A heart held over a lighter flame, with a hand-lettered lyric.",
     "tape": { "class": "tape--center tape--paper", "rotate": "4" },
-    "photo": { "src": "assets/images/losing-game.jpg", "alt": "A hand holding a painting of one hand dangling a heart over a lighter flame, with the words All I know, loving you is a losing game" }
+    "photo": { "src": "assets/images/losing-game.jpg", "alt": "A hand holding a painting of one hand dangling a heart over a lighter flame, with the words All I know, loving you is a losing game", "reminder": "Love yourself first, that’s a game you win" }
   },
   {
     "kicker": "Painting",
     "title": "Snowy Cottage",
     "text": "A lit cottage sits under a snow-covered roof on a snowy night.",
     "tape": { "class": "tape--center tape--paper", "rotate": "4" },
-    "photo": { "src": "assets/images/snowy-cottage.jpg", "alt": "A hand holding a canvas painting of a lit cottage under a snow-covered roof on a snowy night" }
+    "photo": { "src": "assets/images/snowy-cottage.jpg", "alt": "A hand holding a canvas painting of a lit cottage under a snow-covered roof on a snowy night", "reminder": "Keep a light on inside, even on cold nights" }
   },
   {
     "kicker": "Drawing",
     "title": "Dandelions",
     "text": "Two dandelions in black ink, their seeds drifting away.",
     "tape": { "class": "tape--center tape--paper", "rotate": "6" },
-    "photo": { "src": "assets/images/dandelions.jpg", "alt": "A hand holding a black ink drawing of two dandelions with seeds blowing away" }
+    "photo": { "src": "assets/images/dandelions.jpg", "alt": "A hand holding a black ink drawing of two dandelions with seeds blowing away", "reminder": "Make a wish, then let it fly" }
   },
   {
     "kicker": "Painting",
     "title": "Mountain Sunset",
     "text": "A sunset sits behind dark hills and reflects across orange water.",
     "tape": { "class": "tape--center tape--paper", "rotate": "n4" },
-    "photo": { "src": "assets/images/mountain-sunset.jpg", "alt": "A hand holding a canvas painting of a sunset behind black hills reflected in orange water" }
+    "photo": { "src": "assets/images/mountain-sunset.jpg", "alt": "A hand holding a canvas painting of a sunset behind black hills reflected in orange water", "reminder": "Endings can be beautiful too" }
   },
   {
     "kicker": "Painting",
     "title": "Leaf Lines",
     "text": "Outlined leaves drawn over mustard, rust and green shapes.",
     "tape": { "class": "tape--center tape--paper", "rotate": "n4" },
-    "photo": { "src": "assets/images/abstract-leaf-lines.jpg", "alt": "A hand holding a square canvas painting of black outlined leaves over mustard, rust and green abstract shapes" }
+    "photo": { "src": "assets/images/abstract-leaf-lines.jpg", "alt": "A hand holding a square canvas painting of black outlined leaves over mustard, rust and green abstract shapes", "reminder": "You don’t have to stay inside the lines" }
   },
   {
     "kicker": "Painting",
     "title": "Moonlit Pier",
     "text": "A wooden pier reaches onto a lake beneath a full moon and starry sky.",
     "tape": { "class": "tape--center tape--paper", "rotate": "6" },
-    "photo": { "src": "assets/images/moonlit-pier.jpg", "alt": "A hand holding a canvas painting of a wooden pier on a lake under a full moon and a starry sky" }
+    "photo": { "src": "assets/images/moonlit-pier.jpg", "alt": "A hand holding a canvas painting of a wooden pier on a lake under a full moon and a starry sky", "reminder": "Pause, look up, and breathe" }
   },
   {
     "kicker": "Handpainted Bookmark",
     "title": "Good Days",
     "text": "Hand-drawn mandalas frame a hopeful line, finished with a tassel and charm.",
     "tape": { "class": "tape--center tape--paper", "rotate": "n5" },
-    "photo": { "src": "assets/images/good-days-bookmark.jpg", "alt": "A hand holding a bookmark with black mandala patterns, a rust tassel and the words Good days will roll in" }
+    "photo": { "src": "assets/images/good-days-bookmark.jpg", "alt": "A hand holding a bookmark with black mandala patterns, a rust tassel and the words Good days will roll in", "reminder": "Hold on, good days are on their way" }
   },
   {
     "kicker": "Painting",
     "title": "Blossom Swing",
     "text": "A swing hangs from a pink blossom tree beside the water and green hills.",
     "tape": { "class": "tape--center tape--paper", "rotate": "n4" },
-    "photo": { "src": "assets/images/blossom-swing.jpg", "alt": "A hand holding a canvas painting of a swing hanging from a pink blossom tree beside a lake and green hills" }
+    "photo": { "src": "assets/images/blossom-swing.jpg", "alt": "A hand holding a canvas painting of a swing hanging from a pink blossom tree beside a lake and green hills", "reminder": "Slow down and enjoy the little swings" }
   },
   {
     "kicker": "Painting",
     "title": "Banyan at Sunset",
     "text": "A banyan tree stands dark against a red and orange evening.",
     "tape": { "class": "tape--center tape--paper", "rotate": "n5" },
-    "photo": { "src": "assets/images/banyan-sunset.jpg", "alt": "A hand holding a canvas painting of a banyan tree silhouetted against a red and orange sunset over water and hills" }
+    "photo": { "src": "assets/images/banyan-sunset.jpg", "alt": "A hand holding a canvas painting of a banyan tree silhouetted against a red and orange sunset over water and hills", "reminder": "Stay rooted, whatever the sky brings" }
   }
 ]

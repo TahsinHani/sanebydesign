@@ -89,7 +89,7 @@ Other component gaps are mostly fixed px (4–28px) or local `clamp()`s.
 
 | Macro | Notes |
 | --- | --- |
-| `photoSlot(photo)` | `{src, alt, class?, kicker?, text?}`; lazy `<img>` in a frame. `kicker`/`text` are shown only in the lightbox, for photos outside the cards |
+| `photoSlot(photo)` | `{src, alt, class?, kicker?, text?, reminder?}`; lazy `<img>` in a frame. `kicker`/`text` are shown only in the lightbox, for photos outside the cards; `reminder` adds the lightbox's "A Little Reminder" note (any photo, cards included) |
 | `polaroid(caption, photo, rotate, tape, large, class)` | White frame + tape + handwritten caption; `.polaroid--lg` |
 | `sectionHead(eyebrow, title, wide)` | Eyebrow + `.heading-2`, max 40rem (`wide` 44rem) |
 | `collectionCard(item)` | Numbered colored card (not a link), hard shadow; number 48px → 32px → title 24px → 8px → text, stacked from the top |
@@ -118,12 +118,18 @@ a macro call with another value produces a class with no style.
 - Paper sway: polaroids (hero, About) and process steps swing — not the latest-work grid, where it was too busy — up to 1.4° with Lenis scroll speed
   (`--sway` on `<html>`, -1 to 1), neighbours in opposite directions, roughly pivoting on their tape.
 - Lightbox (`lightbox.js` / `lightbox-gl.js` / `lightbox.css`): every `.photo` in the hero polaroids, latest
-  work, process steps and About opens one gallery in a `<dialog>` on the ink backdrop. The piece flies out
+  work, process steps and About opens one gallery in a `<dialog>` on the ink background panel
+  (`assets/images/lightbox/`, from the Figma lightbox frame). The piece flies out
   of the page as a WebGL paper sheet (Three.js) that bows in flight and curls when dragged; arrow buttons and keys
   glide to the next piece (short slide on the sharp image: the current one fades out, then the next fades in — never overlapping; ~1.2s), a swipe throws the piece away and brings the next in; closing flies it back to its thumbnail. Captions reuse the card/polaroid text.
-  Layout: count/close in the top corners, arrows bottom-right; caption from the left edge, piece ending at
-  the arrows' column, bottom edges aligned and the pair centred vertically (phones: piece above caption,
-  centred); padding 64px from 1440px wide, 32px below that, 16px under 768px. Swipes work anywhere in the middle area.
+  Design (Figma "SanebyDesign", lightbox frame, 1920px, with the owner's later size changes): logo | count
+  (current number in sun, Bricolage 16px) top left, close top right, prev (outlined) and next (sun disc) 32px
+  round buttons (8px apart, 44px-high tap area) bottom right; caption = kicker (sun, 12px uppercase) → 24px → title
+  (Bricolage 64px, 40px on phones) → 4px → text (18px, white 80%) and, when the photo has a `reminder`, a
+  fading rule and the bulb + "A Little Reminder" note (16px); the piece has a 5px paper-80% inset edge and a
+  32px gold sparkle just outside its top right corner. Layout: caption from 160px and piece ending 199px from the right at 1920 (8.33vw /
+  10.36vw from 1024px up), bottom edges aligned and the pair centred vertically (phones: piece above caption);
+  padding 56px from 1440px wide, 32px below that, 16px under 768px (buttons 40px there). Swipes work anywhere in the middle area.
   Without WebGL the same moves run on plain elements.
 - Reduced motion or no JavaScript: a static page. Tilts are then plain CSS transforms. The lightbox still
   works with reduced motion (no flight); without JavaScript photos are plain images.

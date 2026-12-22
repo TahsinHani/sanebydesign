@@ -18,11 +18,13 @@
 .lightbox-open {
   overflow: hidden;
   scrollbar-gutter: stable;
+  background: var(--color-ink);
 }
 
 /* Dialog ------------------------------------------------------------------ */
 
-/* 100vw so it also covers the scrollbar gutter kept while the page is locked */
+/* 100vw: the whole window except the scrollbar gutter kept while the page is
+   locked (the gutter shows the page background, inked while open) */
 .lightbox {
   position: fixed;
   inset: 0 auto auto 0;
@@ -35,7 +37,14 @@
   overflow: hidden;
   border: 0;
   background: transparent;
-  color: var(--color-paper);
+  color: var(--color-white);
+
+  /* Sizes from the design (1920px screen), scaled down with the screen */
+  --lb-pad: 16px;
+  --lb-btn: 32px;
+  --lb-bar: clamp(36px, 2.6vw, 50px); /* top and bottom rows: the logo's height */
+  --lb-row-gap: 16px;
+  --lb-soft: color-mix(in srgb, var(--color-white) 80%, transparent);
 }
 
 /* The dialog takes focus while dragging; its buttons show their own focus */
@@ -54,7 +63,7 @@
 .lightbox__backdrop {
   position: absolute;
   inset: 0;
-  background: var(--color-ink);
+  background: var(--color-ink) url("../images/lightbox/background.jpg") center / cover no-repeat;
 }
 
 /* Sized to the window by the script */
@@ -72,6 +81,8 @@
   left: 0;
   overflow: hidden;
   pointer-events: none;
+  outline: 5px solid color-mix(in srgb, var(--color-paper) 80%, transparent);
+  outline-offset: -5px;
   box-shadow: var(--shadow-photo-lg);
   transform-origin: 50% 50%;
   will-change: transform, opacity; /* own GPU layer, so slides stay smooth */
@@ -83,37 +94,42 @@
   object-fit: cover;
 }
 
-/* Layout: count and close in the top corners, arrows in the bottom corner.
-   Between them the caption (from the left edge, under the count) and the
-   piece (ending at the column of the arrows) share a bottom edge, and the
-   pair is centred vertically. The top and bottom rows are the same height,
-   so the middle row is centred on the page. */
+/* Layout: logo and count, and close, in the top corners; arrows in the
+   bottom corner. Between them the caption (left) and the piece (right) share
+   a bottom edge, and the pair is centred vertically. The top and bottom rows
+   are the same height, so the middle row is centred on the page. */
 .lightbox__ui {
   position: absolute;
   inset: 0;
   display: grid;
   grid-template-columns: auto minmax(0, 1fr) auto;
-  grid-template-rows: 32px minmax(0, 1fr) 32px;
+  grid-template-rows: var(--lb-bar) minmax(0, 1fr) var(--lb-bar);
   grid-template-areas:
-    "count . close"
-    "area area ."
+    "top . close"
+    "area area area"
     ". . nav";
-  gap: 16px 32px;
-  padding: 32px;
+  gap: var(--lb-row-gap) 32px;
+  padding: var(--lb-pad);
 }
 
-.lightbox__count {
-  grid-area: count;
-  align-self: center;
+.lightbox__top {
+  grid-area: top;
+  display: flex;
+  align-items: center;
+  gap: clamp(16px, 1.25vw, 24px);
 }
 
 .lightbox__close {
   grid-area: close;
+  align-self: center;
   justify-self: end;
 }
 
 .lightbox__nav {
   grid-area: nav;
+  align-self: center;
+  display: flex;
+  gap: 8px;
 }
 
 .lightbox__area {
@@ -136,6 +152,7 @@
 
 /* Sized by the script to the piece on show */
 .lightbox__stage {
+  position: relative;
   flex-shrink: 0;
   cursor: grab;
 }
@@ -144,78 +161,180 @@
   cursor: grabbing;
 }
 
-.lightbox__count {
-  color: var(--color-sun);
-  font-family: var(--font-hand);
-  font-weight: var(--font-hand-weight);
-  font-size: var(--text-caption);
+/* Gold sparkle just outside the piece's top right corner */
+.lightbox__sparkle {
+  position: absolute;
+  top: 12px;
+  right: -40px;
+  width: 32px;
+  height: auto;
+  pointer-events: none;
 }
+
+/* Top left: logo | count -------------------------------------------------- */
+
+.lightbox__logo {
+  width: var(--lb-bar);
+  height: auto;
+}
+
+/* The divider between logo and count */
+.lightbox__count::before {
+  content: "";
+  display: inline-block;
+  width: 1px;
+  height: clamp(28px, 2.2vw, 42px);
+  margin-right: clamp(16px, 1.25vw, 24px);
+  vertical-align: middle;
+  background: color-mix(in srgb, var(--color-white) 60%, transparent);
+}
+
+.lightbox__count {
+  display: flex;
+  align-items: center;
+  font-family: var(--font-display);
+  font-size: 1rem; /* 16px */
+  line-height: 1.4;
+}
+
+.lightbox__current {
+  color: var(--color-sun);
+}
+
+/* Caption ------------------------------------------------------------------- */
 
 .lightbox__caption {
   display: flex;
   flex-direction: column;
   flex-shrink: 0;
-  width: min(22rem, 28vw);
+  width: min(560px, 40vw);
 }
 
 .lightbox__kicker {
-  color: var(--color-on-dark-soft);
+  color: var(--color-sun);
   font-size: 0.75rem; /* 12px */
-  font-weight: 700;
-  letter-spacing: 0.08em;
+  font-weight: 600;
+  line-height: 1.4;
   text-transform: uppercase;
 }
 
 .lightbox__title {
-  font-weight: 800;
-  font-size: var(--text-title);
-  line-height: 1.15;
+  font-family: var(--font-display);
+  font-size: clamp(2.5rem, 1.5rem + 3vw, 4rem); /* 64px, 40px on phones */
+  font-weight: 700;
+  line-height: 1.1;
 }
 
 .lightbox__text {
-  color: var(--color-on-dark-soft);
-  line-height: 1.5;
+  color: var(--lb-soft);
+  font-size: 1.125rem; /* 18px */
+  line-height: 1.4;
 }
 
-/* Spacing: kicker → title 16px, title → text 8px (only between parts on show) */
+/* Spacing: kicker → title 24px, title → text 4px (only between parts on show) */
 .lightbox__kicker:not([hidden]) + .lightbox__title {
-  margin-top: 16px;
+  margin-top: clamp(12px, 1.25vw, 24px);
 }
 
 .lightbox__title:not([hidden]) + .lightbox__text {
-  margin-top: 8px;
+  margin-top: 4px;
 }
 
-.lightbox__nav {
+/* "A Little Reminder": a fading rule, then the bulb and the note */
+.lightbox__note {
+  --note-gap: clamp(16px, 1.25vw, 24px); /* above and below the rule */
+  position: relative;
   display: flex;
-  flex-shrink: 0;
+  align-items: center;
   gap: 16px;
+  margin-top: calc(var(--note-gap) * 2 + 1px);
+  font-size: 1rem; /* 16px, both lines */
+  line-height: 1.4;
 }
 
-/* Round buttons */
-.lightbox__btn {
+.lightbox__note::before {
+  content: "";
+  position: absolute;
+  top: calc(-1 * var(--note-gap) - 1px);
+  left: 0;
+  width: 100%;
+  height: 1px;
+  background: linear-gradient(90deg, color-mix(in srgb, var(--color-white) 36%, transparent), transparent);
+}
+
+.lightbox__note > p {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  color: var(--lb-soft);
+}
+
+.lightbox__note strong {
+  color: var(--color-white);
+  font-weight: 700;
+}
+
+.lightbox__bulb {
   display: grid;
-  place-items: center;
+  flex-shrink: 0;
+  padding: 3.2px;
+  border: 0.8px solid var(--color-sun);
+  border-radius: var(--radius-pill);
+}
+
+.lightbox__bulb > img {
   width: 32px;
   height: 32px;
+}
+
+/* Round 32px buttons (icons from the design): outlined, gold when hovered;
+   next is gold. The tap area reaches 44px high (and stays clear of the
+   8px gap between the arrows). */
+.lightbox__btn {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: var(--lb-btn);
+  height: var(--lb-btn);
   padding: 0;
-  border: 1.5px solid var(--color-paper);
+  border: 0;
   border-radius: var(--radius-pill);
   background: transparent;
-  color: var(--color-paper);
+  color: var(--color-white);
   cursor: pointer;
-  transition: background-color 0.2s, color 0.2s, border-color 0.2s, scale 0.2s;
+  transition: scale 0.2s;
 }
 
 .lightbox__btn > svg {
-  width: 16px;
-  height: 16px;
+  width: 100%;
+  height: 100%;
 }
 
-.lightbox__btn:hover {
-  border-color: var(--color-sun);
-  background: var(--color-sun);
-  color: var(--color-ink);
+.lightbox__btn::after {
+  content: "";
+  position: absolute;
+  inset: -6px -4px;
+}
+
+.lightbox__ring {
+  fill: transparent;
+  stroke: currentColor;
+  stroke-width: 3;
+  transition: fill 0.2s, stroke 0.2s;
+}
+
+.lightbox__btn:hover .lightbox__ring {
+  fill: var(--color-sun);
+  stroke: var(--color-sun);
+}
+
+.lightbox__btn--next .lightbox__ring {
+  fill: var(--color-sun);
+  stroke: none;
+}
+
+.lightbox__btn--next:hover {
+  scale: 1.06;
 }
 
 .lightbox__btn:active {
@@ -227,21 +346,33 @@
   outline-offset: 3px;
 }
 
-/* Big screens: more breathing room around everything */
+/* Tablets and up: the caption beside the piece */
+@media (min-width: 768px) {
+  .lightbox {
+    --lb-pad: 32px;
+    --lb-row-gap: 28px;
+  }
+}
+
+/* Laptops and up: the pair sits inside the frame as in the design
+   (caption from 160px, piece ending 199px from the right on a 1920px screen) */
+@media (min-width: 1024px) {
+  .lightbox__area {
+    padding-inline: max(0px, 8.33vw - var(--lb-pad)) max(0px, 10.36vw - var(--lb-pad));
+  }
+}
+
+/* Big screens */
 @media (min-width: 1440px) {
-  .lightbox__ui {
-    padding: 64px;
+  .lightbox {
+    --lb-pad: 56px;
   }
 }
 
 /* Phones and small tablets: the piece above its caption, the pair centred */
 @media (max-width: 767.98px) {
-  .lightbox__ui {
-    grid-template-areas:
-      "count . close"
-      "area area area"
-      ". . nav";
-    padding: 16px;
+  .lightbox__sparkle {
+    right: -28px; /* keep it off the screen edge */
   }
 
   .lightbox__group {

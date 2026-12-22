@@ -42,7 +42,13 @@ The changes since the last commit are not committed, and GitHub Pages status has
   paper sway with scroll speed (2026-12-21; checked in headless Chrome at 1440 and 390 wide, reduced
   motion, no WebGL, no JS)
 
+- [x] Lightbox restyled to the Figma design: background panel, logo | count, design icons, big caption,
+  "A Little Reminder" note on every piece (Miles to Go's from the design, the other 18 written to match
+  each picture, at the owner's request), sparkle (2026-12-22; checked at 1920,
+  1440, 1280, 1024, 768 and 390 wide, reduced motion, no WebGL)
+
 ## To do — content (needs owner input)
+
 
 - [ ] Optional: contact email, social and portfolio links, if the owner wants them on the page
 
